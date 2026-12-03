@@ -1,0 +1,41 @@
+
+# contract-ai.cjs TEST 120
+crease/review-fixtures/core-v39.js TEST n=120
+ PASS first-innings mean        375.38   280-400
+ PASS first-innings sd          118.11   55-140
+ PASS declared %                 19.17   0-30
+ PASS bowled %                   27.02   10-30
+ PASS lbw %                      14.18   8-25
+ PASS won batting last %         46.67   30-65
+ PASS draws %                    10.83   5-25
+ info rpo 3.93 bpw 57.37 rain/match 0 noResult 0 {"caught":2422,"bowled":1113,"lbw":584}
+
+# contract-ai.cjs T20 120
+crease/review-fixtures/core-v39.js T20 n=120
+ PASS first-innings mean        166.85   150-180
+ PASS first-innings sd           34.17   20-45
+ PASS first-innings wickets        8.3   5-8.5
+ PASS sixes per innings           4.28   4-9
+ PASS wides %                     3.17   1.5-4.5
+ PASS lbw %                       4.64   4-20
+ info rpo 9.04 bpw 13.97 rain/match 0 noResult 0 {"caught":1530,"bowled":191,"lbw":84,"runOut":4}
+
+# false-strokes.cjs 10
+TEST  balls 9000 left alone 2.6% false strokes per 100 balls 8.8 of strokes 9.1% {"edge":205,"mishit":10,"miss":396,"weak":185,"any":796} runs an over 3.90 balls per wicket 63.8
+T20   balls 2244 left alone 3.7% false strokes per 100 balls 19.6 of strokes 20.4% {"edge":98,"mishit":12,"miss":115,"weak":215,"any":440} runs an over 8.49 balls per wicket 16.0
+
+# player-bowling.cjs 16 25 TEST {"PLANS":"yorker,full,good off stump,good 4th stump,good wide,short,wide yorker,very full,good"}
+--- pace (TEST, 16 innings, release noise 25 ms)
+yorker             n=4413   r/100=87.12   b/w=39.6    avg=34.5    dot%=71.13  bdry%=16.66  def%=52.32  leave%=0.91   edge%=3.42  miss%=1.79  | {"bowled":"56 (50.91%)","caught edge":"25 (22.73%)","lbw":"10 (9.09%)","runOut":"8 (7.27%)","caught behind":"6 (5.45%)","caught in field":"5 (4.55%)"} | landed {"Yorker":37.84,"Overpitched":33.17,"Full toss":25.99,"full":2.95,"good":0.05}
+full               n=4433   r/100=88.85   b/w=33.66   avg=29.91   dot%=69.01  bdry%=15.18  def%=45.07  leave%=1.06   edge%=3.2   miss%=2.55  | {"lbw":"39 (30%)","bowled":"33 (25.38%)","caught edge":"29 (22.31%)","caught behind":"16 (12.31%)","runOut":"8 (6.15%)","caught in field":"5 (3.85%)"} | landed {"full":76.04,"Overpitched":15.72,"good":7.06,"Yorker":0.9,"Full toss":0.27}
+good off stump     n=4800   r/100=56.51   b/w=92.65   avg=52.35   dot%=81.25  bdry%=9.81   def%=68.69  leave%=0.96   edge%=1.98  miss%=2.06  | {"caught behind":"21 (41.18%)","caught edge":"19 (37.25%)","runOut":"6 (11.76%)","caught in field":"4 (7.84%)","bowled":"1 (1.96%)"} | landed {"good":93.23,"short":5.5,"full":1.25,"Overpitched":0.02}
+good 4th stump     n=4800   r/100=62.2    b/w=118.25  avg=73.55   dot%=81.29  bdry%=11.9   def%=63.94  leave%=3.77   edge%=1.81  miss%=2.67  | {"caught behind":"18 (45%)","caught edge":"12 (30%)","caught in field":"5 (12.5%)","runOut":"5 (12.5%)"} | landed {"good":93.31,"short":5.6,"full":1.08}
+good wide          n=4800   r/100=57.99   b/w=50.79   avg=29.45   dot%=72.65  bdry%=4.63   def%=33.54  leave%=53.75  edge%=3.23  miss%=1.31  | {"caught behind":"37 (49.33%)","caught edge":"36 (48%)","caught in field":"1 (1.33%)","runOut":"1 (1.33%)"} | landed {"good":92.75,"short":5.92,"full":1.33}
+short              n=4800   r/100=149.67  b/w=72.3    avg=108.21  dot%=52.15  bdry%=15.65  def%=40.27  leave%=16.6   edge%=2.25  miss%=33.29 | {"caught edge":"23 (40.35%)","caught behind":"19 (33.33%)","runOut":"8 (14.04%)","caught in field":"7 (12.28%)"} | landed {"short":98.67,"good":1.33}
+wide yorker        n=4634   r/100=119.82  b/w=38.98   avg=46.71   dot%=62.32  bdry%=16.42  def%=22.94  leave%=42.64  edge%=5.16  miss%=1.42  | {"caught edge":"52 (52.53%)","caught behind":"38 (38.38%)","caught in field":"4 (4.04%)","runOut":"4 (4.04%)","bowled":"1 (1.01%)"} | landed {"Yorker":35.78,"Overpitched":33.04,"Full toss":27.02,"full":4.1,"good":0.06}
+--- spin (TEST, 16 innings, release noise 25 ms)
+very full          n=4288   r/100=115.27  b/w=40.74   avg=46.96   dot%=56.93  bdry%=14.25  def%=32.04  leave%=0.89   edge%=3.08  miss%=1.49  | {"bowled":"42 (40.38%)","caught behind":"25 (24.04%)","lbw":"11 (10.58%)","runOut":"10 (9.62%)","caught edge":"8 (7.69%)","caught in field":"8 (7.69%)"} | landed {"Very full":41.86,"Overpitched":30.92,"Full toss":23.69,"Full":3.26,"Good length":0.23,"Short":0.02}
+full               n=4437   r/100=74.02   b/w=42.23   avg=31.26   dot%=69.78  bdry%=6.13   def%=43.52  leave%=1.22   edge%=3.04  miss%=1.74  | {"bowled":"37 (35.58%)","runOut":"20 (19.23%)","caught behind":"20 (19.23%)","lbw":"14 (13.46%)","caught edge":"7 (6.73%)","caught in field":"6 (5.77%)"} | landed {"Full":78.48,"Overpitched":10.25,"Good length":10.01,"Very full":0.63,"Short":0.34,"Full toss":0.2,"Drag down":0.09}
+good               n=4503   r/100=71.75   b/w=80.65   avg=57.87   dot%=72.49  bdry%=7.22   def%=55.79  leave%=1.84   edge%=1.93  miss%=1.22  | {"runOut":"13 (23.64%)","bowled":"13 (23.64%)","caught behind":"12 (21.82%)","caught edge":"10 (18.18%)","caught in field":"4 (7.27%)","lbw":"3 (5.45%)"} | landed {"Good length":78.7,"Short":15.72,"Full":3.64,"Drag down":1.87,"Overpitched":0.07}
+good 4th stump     n=4412   r/100=61.66   b/w=62.04   avg=38.26   dot%=77.2   bdry%=6.39   def%=52.88  leave%=9.81   edge%=1.95  miss%=1.47  | {"bowled":"27 (38.57%)","caught behind":"15 (21.43%)","runOut":"9 (12.86%)","caught in field":"8 (11.43%)","lbw":"7 (10%)","caught edge":"4 (5.71%)"} | landed {"Good length":78.72,"Short":16.21,"Full":3.4,"Drag down":1.59,"Overpitched":0.07,"Very full":0.02}
+short              n=4428   r/100=183.95  b/w=67.02   avg=123.28  dot%=37.74  bdry%=28.46  def%=17.14  leave%=1.24   edge%=2.26  miss%=0.93  | {"bowled":"24 (36.92%)","caught behind":"20 (30.77%)","caught in field":"10 (15.38%)","caught edge":"6 (9.23%)","runOut":"5 (7.69%)"} | landed {"Short":53.07,"Drag down":34.21,"Good length":12.53,"Full":0.18}

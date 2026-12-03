@@ -13,7 +13,7 @@
 import {
  WebGLRenderer, Scene, PerspectiveCamera, Group, Mesh, Vector3, Color,
  CapsuleGeometry, SphereGeometry, BoxGeometry, PlaneGeometry, CircleGeometry, CylinderGeometry, BufferGeometry,
- MeshLambertMaterial, MeshBasicMaterial, LineBasicMaterial, LineLoop, LineSegments,
+ MeshLambertMaterial, MeshBasicMaterial, LineBasicMaterial, LineLoop, LineSegments, Float32BufferAttribute, Points, PointsMaterial,
  HemisphereLight, DirectionalLight, DataTexture, RepeatWrapping, SRGBColorSpace, NearestFilter, LinearMipmapLinearFilter,
  RGBAFormat, UnsignedByteType, DoubleSide
 } from 'three';
@@ -45,6 +45,35 @@ export function createRenderer({ canvas, Cricket }) {
  scene.add(sun);
  const statics = new Group();
  scene.add(statics);
+ const venue = new Group();
+ scene.add(venue);
+ let currentVenue = null;
+ function showVenue(model) {
+  if (model === currentVenue) return;
+  currentVenue = model;
+  for (const mesh of venue.children) { mesh.geometry.dispose(); mesh.material.dispose(); }
+  venue.clear();
+  if (!model) return;
+  const positions = [], colours = [], palette = new Map();
+  function vertex(p, colour) {
+   if (!palette.has(colour)) palette.set(colour, new Color(colour));
+   const ink = palette.get(colour);
+   positions.push(-p.x, p.h, p.z); colours.push(ink.r, ink.g, ink.b);
+  }
+  function geometry() {
+   const shape = new BufferGeometry();
+   shape.setAttribute('position', new Float32BufferAttribute(positions, 3));
+   shape.setAttribute('color', new Float32BufferAttribute(colours, 3));
+   return shape;
+  }
+  for (const { points, colour } of model.faces) for (let i = 2; i < points.length; i++) {
+   vertex(points[0], colour); vertex(points[i-1], colour); vertex(points[i], colour);
+  }
+  venue.add(new Mesh(geometry(), new MeshBasicMaterial({ vertexColors: true, side: DoubleSide })));
+  positions.length = 0; colours.length = 0;
+  for (const person of model.people) vertex(person.point, person.shirt);
+  venue.add(new Points(geometry(), new PointsMaterial({ vertexColors: true, size: .32 })));
+ }
 
  // Geometry and material caches. Limb lengths are rig constants, so the capsule cache stays small.
  const geometries = new Map(), materials = new Map();
@@ -97,7 +126,6 @@ export function createRenderer({ canvas, Cricket }) {
  const vector = (v, out) => out.set(-v.x, v.y, v.z);
 
  // Static scene: turf stripes, pitch, creases, the thirty-yard circle, the rope and the sightscreens.
- function pitchColour(c) { const base = c?.id === 'grass' ? [169, 172, 120] : c?.id === 'dry' ? [197, 170, 121] : [188, 169, 119], damp = c?.weather?.damp || 0; return 'rgb(' + base.map((n, i) => Math.round(n + ([117, 110, 80][i] - n) * damp)).join(',') + ')'; }
  function decal(w, d, x, z, y, colour, opacity = 1, order = 1) {
   const m = new Mesh(new PlaneGeometry(w, d), new MeshLambertMaterial({ color: new Color(colour), transparent: opacity < 1, opacity, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1 }));
   m.rotation.x = -Math.PI / 2; m.position.set(-x, y, z); m.renderOrder = order; statics.add(m); return m;
@@ -114,8 +142,8 @@ export function createRenderer({ canvas, Cricket }) {
   const ground = new Mesh(new PlaneGeometry(693, 693), new MeshLambertMaterial({ map: texture }));
   ground.rotation.x = -Math.PI / 2; ground.renderOrder = 0; statics.add(ground);
   decal(3.1, 22.85, 0, 10.125, .004, '#9e916a', 1, 1);
-  decal(2.96, 22.7, 0, 10.1, .006, pitchColour(info.conditions), 1, 2);
-  decal(1.62, 22.7, .05, 10.1, .008, '#c7b581', .27, 3);
+  decal(2.96, 22.7, 0, 10.1, .006, Cricket.Stadium.pitchColour(info.conditions,info.test), 1, 2);
+  decal(1.62, 22.7, .05, 10.1, .008, info.test ? '#bc9c6c' : '#c7b581', info.test ? .14 : .27, 3);
   for (const z of Cricket.Rules.crease) { decal(3.5, .028, 0, z, .01, '#f5f0db', 1, 4); for (const x of [-1.12, 1.12]) decal(.024, 1.25, x, z - .275, .01, '#eae8d7', 1, 4); }
   for (const z of Cricket.Rules.wickets) decal(2.24, .02, 0, z, .01, '#ece7ce', .8, 4);
   if (info.circle) {
@@ -145,6 +173,7 @@ export function createRenderer({ canvas, Cricket }) {
   // Called by drawField once the camera for the frame is known. `info` is the static scene description.
   begin(cam, w, h, info = {}) {
    active = true; frame++; test = !!info.test;
+   showVenue(info.stadium);
    const key = JSON.stringify([info.grass, info.conditions?.id, info.conditions?.weather?.damp, info.circle, info.test, info.rope]);
    if (key !== staticKey) { staticKey = key; buildStatics(info); }
    camera.position.set(-cam.x, cam.y, cam.z); camera.up.set(0, 1, 0); camera.lookAt(-cam.tx, cam.ty, cam.tz);
