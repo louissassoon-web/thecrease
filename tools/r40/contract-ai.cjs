@@ -1,0 +1,15 @@
+// The balance contract's computer-match section, exactly as check-balance.cjs measures it.
+//   node contract-ai.cjs <core.js> TEST|T20 [n]
+const H=require('./harness.cjs');const C=H.load(process.argv[2]),format=process.argv[3]||'TEST',n=+process.argv[4]||120;
+const mean=a=>a.reduce((x,y)=>x+y,0)/Math.max(1,a.length),sd=a=>{const m=mean(a);return Math.sqrt(mean(a.map(x=>(x-m)**2)));};
+function ai(format,n){const teams=C.Squad.teams(format),first=[],wk=[],dis={},res={win:0,tie:0,draw:0,noResult:0};let balls=0,wides=0,sixes=0,lastBatWins=0,declared=0,inn1=0,rain=0,runs=0,legal=0,wkts=0;
+ for(let seed=1;seed<=n;seed++){const a=teams[seed%8],b=teams[(seed*3+1)%8];if(a.id===b.id)continue;let c=process.env.DAYS?C.Contest.create(seed*7919,format,a,b,'spectator',+process.env.DAYS):C.Contest.create(seed*7919,format,a,b,'spectator'),g=0;
+  while(c.phase!=='complete'&&g++<9000){if(c.phase==='interval')c=C.Contest.advance(c);else if(c.phase==='followOn')c=C.Contest.chooseFollowOn(c,true);else{const r=C.Opposition.ball(c);c=r.contest;balls++;wides+=C.Rules.extras(r.result).wides>0?1:0;if(r.result.batRuns===6)sixes++;runs+=r.result.runs;if(r.result.legal)legal++;if(r.result.wicket){wkts++;dis[r.result.dismissalKind]=(dis[r.result.dismissalKind]||0)+1;}}}
+  res[c.result.kind]++;rain+=c.rain?.count||0;const i1=c.innings[0];first.push(i1.runs);wk.push(i1.wickets);inn1++;if(i1.endReason==='declared')declared++;const last=c.innings.at(-1);if(c.result.kind==='win'&&c.result.winner===last.side)lastBatWins++;}
+ const w=Object.values(dis).reduce((x,y)=>x+y,0);return{n:inn1,mean:mean(first),sd:sd(first),wickets:mean(wk),widePct:100*wides/balls,sixesPerInnings:sixes/(2*inn1),lbwPct:100*(dis.lbw||0)/Math.max(1,w),bowledPct:100*(dis.bowled||0)/Math.max(1,w),declaredPct:100*declared/inn1,lastBatWinPct:100*lastBatWins/inn1,drawPct:100*res.draw/inn1,rainPerMatch:rain/inn1,rpo:6*runs/legal,bpw:legal/wkts,noResult:res.noResult,dis};}
+const t=ai(format,n),f=x=>+x.toFixed(2);
+const rows=format==='TEST'?[['first-innings mean',t.mean,280,400],['first-innings sd',t.sd,55,140],['declared %',t.declaredPct,0,30],['bowled %',t.bowledPct,10,30],['lbw %',t.lbwPct,8,25],['won batting last %',t.lastBatWinPct,30,65],['draws %',t.drawPct,5,25]]:[['first-innings mean',t.mean,150,180],['first-innings sd',t.sd,20,45],['first-innings wickets',t.wickets,5,8.5],['sixes per innings',t.sixesPerInnings,4,9],['wides %',t.widePct,1.5,4.5],['lbw %',t.lbwPct,4,20]];
+console.log(process.argv[2].split('/').slice(-3).join('/')+' '+format+' n='+t.n+(process.env.R40?' R40='+process.env.R40:''));
+// The bands are the contract's, which is written for five-day Tests and Twenty20. A three-day Test is reported, not judged.
+for(const [k,v,lo,hi] of rows)console.log((process.env.DAYS?' info ':v>=lo&&v<=hi?' PASS ':' FAIL ')+k.padEnd(24)+String(f(v)).padStart(8)+(process.env.DAYS?'':'   '+lo+'-'+hi));
+console.log(' info rpo '+f(t.rpo)+' bpw '+f(t.bpw)+' rain/match '+f(t.rainPerMatch)+' noResult '+t.noResult+' '+JSON.stringify(t.dis));

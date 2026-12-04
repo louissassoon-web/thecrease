@@ -1,11 +1,11 @@
 {
-  "sourceRevision": 39,
-  "scoringVersion": 39,
+  "sourceRevision": 40,
+  "scoringVersion": 40,
   "saveSchema": 5,
   "playerProfileVersion": 19,
-  "date": "2026-11-17",
+  "date": "2026-12-03",
   "design": "https://claude.ai/code/artifact/45ee297f-2076-43fb-b295-b50f74f8ca90",
-  "htmlSha256": "8422af208d39cb67293ecf24f25e8982e07457000a970ac78d0dbbf39a84c8b8",
+  "htmlSha256": "2717d4801987cc899ecc3f64e731f4091058b5c20784e2c9d55300f2aed0dd21",
   "harnessSha256": "38451d18725071dcd7bb157ce34812b5f567798c49a277f3c8feaa0b91e93166",
   "url": "https://cricket-three-over.workspace-710372.chatgpt.site",
   "balance": {
@@ -13,14 +13,14 @@
     "total": 48,
     "disputedFailures": []
   },
-  "reviewGroupsPassed": 141,
-  "report": "validation-v39/REPORT.md",
+  "reviewGroupsPassed": 157,
+  "report": "validation-v40/REPORT.md",
   "notes": "APP_STORE_READINESS.md",
-  "previousHtmlSha256": "9360f8b1616b971665019757ecbfcd4de99ed06bf4b4077e92304e9cf1ecb35d",
-  "localChanges": "R39 owner play notes: fast-forward per ball only, camera kept in the main view while the ball is in frame, stroke shown before the cut under reduced motion, swing named for the batter on strike and spin the same ball against either hand, round the wicket, wind arrow and radar in the picture's frame, ends alternate each over, per-match pitch with a report, day and new-ball banners that close on a tap, ball hardness by age, clearer ball with a world-space seam and a close-up. No new dependencies.",
-  "baseCommit": "aa164cae7b942bb442fea33ac0b8beb3505ae9ef",
-  "offlineShellVersion": "r39",
-  "offlineReport": "validation-v39/offline.txt",
+  "previousHtmlSha256": "8422af208d39cb67293ecf24f25e8982e07457000a970ac78d0dbbf39a84c8b8",
+  "localChanges": "R40 owner play notes of December 2026, begun by ChatGPT and finished here: three-day Tests with a new ball every 50 overs, batters who settle and tire, passages of play, rain with DLS in Twenty20, reverse swing on abrasive pitches, opposition that leaves width and mistimes more, line and length paying more than yorkers and half-volleys, body contact as the batter is drawn, honest commentary and no-ball reasons, catching circles only when there is a choice, a camera that follows a ball past the keeper and goes in with a return throw, close wicket and review films with a skip, a top-line scorecard, pitch report and forecast on the pause screen, a play-test recorder and imperial units. No new dependencies.",
+  "baseCommit": "6bc53ec1937a193c8954aee05968ffc3d1831740",
+  "offlineShellVersion": "r40",
+  "offlineReport": "validation-v40/offline.txt",
   "acceptance": {
     "harness": "check-balance-r38.cjs",
     "passed": 51,
@@ -28,9 +28,10 @@
   },
   "pitchModel": 39,
   "measures": {
-    "tool": "tools/measure-r39.cjs",
-    "before": "validation-v39/measures-before.json",
-    "after": "validation-v39/measures-after.json"
+    "tool": "tools/measure-r40.cjs",
+    "before": "validation-v40/measures-before.txt",
+    "after": "validation-v40/measures-after.txt"
   },
-  "harnessNote": "17 November 2026, on the owner's decision: loft-mix sample 10 to 240 innings, spin-against-pace sample 24 to 240, AI Test sample 40 to 120 Tests. No band changed. Previous hash 8e09003ca2128e0684c87cf7f034178631aac2bd88c3c4f439aa3c4973c59747."
+  "harnessNote": "17 November 2026, on the owner's decision: loft-mix sample 10 to 240 innings, spin-against-pace sample 24 to 240, AI Test sample 40 to 120 Tests. No band changed. Previous hash 8e09003ca2128e0684c87cf7f034178631aac2bd88c3c4f439aa3c4973c59747.",
+  "storyModel": 40
 }
