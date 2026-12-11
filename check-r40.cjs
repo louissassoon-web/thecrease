@@ -35,7 +35,7 @@ await check('New deliveries are revision 40: a Test ball records how settled the
  const reasons={front:0,back:0};
  for(const format of ['T20','TEST'])for(let k=0;k<3;k++){
   let c=contest(format,k);assert.equal(c.story,40);assert.equal(C.Contest.current(c).story,40);
-  const first=C.Innings.delivery(C.Contest.current(c)).ball;assert.equal(first.scoringVersion,40);
+  const first=C.Innings.delivery(C.Contest.current(c)).ball;assert.equal(first.scoringVersion,43);
   if(format==='TEST'){assert.ok(C.TestRhythm.valid(first.rhythm));assert.deepEqual(copy(first.rhythm),{settled:0,fatigue:0,tired:0});assert.equal(C.TestRhythm.description(first),'New to the crease');}
   else assert.equal(first.rhythm,undefined);
   for(let n=0;n<700&&c.phase==='play';n++){const r=C.Opposition.ball(c);c=r.contest;

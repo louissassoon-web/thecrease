@@ -57,7 +57,7 @@ Hydration for native storage: read the saved keys (`cricket.career.v5`, `cricket
 - **Real players and teams.** Names and ratings of real players are a store-review risk (Apple 5.2.1 intellectual property; Google impersonation). Resolve rights or switch to original identities before release, as already noted in `MONETISATION_NOTES.md`.
 - **Testing surface.** The "Share for testing" panel and the public game link are hidden in native builds; store listings must not describe the app as a prototype or test.
 - **Icons.** `dist/icon-*.png` are generated placeholders. Store icons, splash screens and screenshots need final artwork.
-- **Fonts.** The embedded fonts are SIL OFL; keep the licence text in Settings. Nothing else is third-party.
+- **Fonts.** The embedded fonts are SIL OFL; keep the licence text in Settings. The running stride is derived from the CMU Graphics Lab Motion Capture Database, which may be included in products; keep its acknowledgement in Settings. The bowler's action follows measurements taken from a stock film on Pexels (video 15806484), and the striker's stance and strokes from two more (videos 15172075 and 16592759); Pexels's licence allows free use without attribution, the films themselves are not in the build, and Settings credits them. Nothing else is third-party.
 
 ## What must change before store release (requirements checked 15 October 2026)
 

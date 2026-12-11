@@ -1,11 +1,11 @@
 {
-  "sourceRevision": 40,
-  "scoringVersion": 40,
+  "sourceRevision": 43,
+  "scoringVersion": 43,
   "saveSchema": 5,
   "playerProfileVersion": 19,
-  "date": "2026-12-03",
+  "date": "2026-12-11",
   "design": "https://claude.ai/code/artifact/45ee297f-2076-43fb-b295-b50f74f8ca90",
-  "htmlSha256": "2717d4801987cc899ecc3f64e731f4091058b5c20784e2c9d55300f2aed0dd21",
+  "htmlSha256": "76107094b63036134e32b3eabe1d93fd8b147d57d596db726abda5d34a072c6c",
   "harnessSha256": "38451d18725071dcd7bb157ce34812b5f567798c49a277f3c8feaa0b91e93166",
   "url": "https://cricket-three-over.workspace-710372.chatgpt.site",
   "balance": {
@@ -13,14 +13,14 @@
     "total": 48,
     "disputedFailures": []
   },
-  "reviewGroupsPassed": 157,
-  "report": "validation-v40/REPORT.md",
+  "reviewGroupsPassed": 181,
+  "report": "validation-v43/REPORT.md",
   "notes": "APP_STORE_READINESS.md",
-  "previousHtmlSha256": "8422af208d39cb67293ecf24f25e8982e07457000a970ac78d0dbbf39a84c8b8",
-  "localChanges": "R40 owner play notes of December 2026, begun by ChatGPT and finished here: three-day Tests with a new ball every 50 overs, batters who settle and tire, passages of play, rain with DLS in Twenty20, reverse swing on abrasive pitches, opposition that leaves width and mistimes more, line and length paying more than yorkers and half-volleys, body contact as the batter is drawn, honest commentary and no-ball reasons, catching circles only when there is a choice, a camera that follows a ball past the keeper and goes in with a return throw, close wicket and review films with a skip, a top-line scorecard, pitch report and forecast on the pause screen, a play-test recorder and imperial units. No new dependencies.",
-  "baseCommit": "6bc53ec1937a193c8954aee05968ffc3d1831740",
-  "offlineShellVersion": "r40",
-  "offlineReport": "validation-v40/offline.txt",
+  "previousHtmlSha256": "c5e9eff6501ac0615f0d75308962cbaf0cb749bac1a07353d721574129322468",
+  "localChanges": "R43: the striker is reshaped on films of batters, under scoring version 43. He waits bent over a bat grounded by his back foot with his hips back, taps it, lifts it straight back for every stroke but a sweep, takes his weight through onto a bent front knee on a front-foot drive (front knee 59 degrees and back knee 28 against the film's 60 and 32), carries his hands up in front of his chest and finishes over his shoulder; a batter raising his bat stands up to do it. The engine judges a ball that beats the bat against the figure as drawn, so this is a rule change: balls of version 41 and earlier keep the figure and the verdicts they had, and the balance and acceptance harnesses were re-run. The bowler is unchanged: three more bowling films were looked at, one gave timing that agrees with the first film on the arm and was not enough to move the stride, one shows no bowler close enough, and one is a watermarked preview of paid stock and was not used. No new dependencies.",
+  "baseCommit": "96057fc2a69891071cc7da1d9fbe5a517f9cb633",
+  "offlineShellVersion": "r43",
+  "offlineReport": "validation-v43/offline.txt",
   "acceptance": {
     "harness": "check-balance-r38.cjs",
     "passed": 51,
@@ -28,10 +28,40 @@
   },
   "pitchModel": 39,
   "measures": {
-    "tool": "tools/measure-r40.cjs",
-    "before": "validation-v40/measures-before.txt",
-    "after": "validation-v40/measures-after.txt"
+    "tool": "tools/motion/batbody.cjs",
+    "report": "validation-v43/REPORT.md",
+    "revision42": {
+      "tool": "tools/motion/bowlfit.cjs",
+      "report": "validation-v42/REPORT.md"
+    },
+    "revision41": {
+      "tool": "tools/r41/",
+      "report": "validation-v41/REPORT.md"
+    },
+    "revision40": {
+      "tool": "tools/measure-r40.cjs",
+      "before": "validation-v40/measures-before.txt",
+      "after": "validation-v40/measures-after.txt"
+    }
   },
   "harnessNote": "17 November 2026, on the owner's decision: loft-mix sample 10 to 240 innings, spin-against-pace sample 24 to 240, AI Test sample 40 to 120 Tests. No band changed. Previous hash 8e09003ca2128e0684c87cf7f034178631aac2bd88c3c4f439aa3c4973c59747.",
-  "storyModel": 40
+  "storyModel": 40,
+  "gaitModel": 41,
+  "motionCapture": {
+    "source": "CMU Graphics Lab Motion Capture Database, mocap.cs.cmu.edu, subject 16 trial 45",
+    "tools": "tools/motion/",
+    "acknowledgement": "Settings, beside the font licences",
+    "film": {
+      "source": "Pexels video 15806484, an adult left-arm bowler in a net, 30 frames a second, slowed four times",
+      "measurements": "tools/motion/bowl-film.json",
+      "acknowledgement": "Settings, beside the font licences"
+    },
+    "batting": {
+      "source": "Pexels videos 15172075 (a batter from the off side) and 16592759 (a batter from behind); 15061640 was looked at and not measured",
+      "measurements": "tools/motion/bat-film.json",
+      "acknowledgement": "Settings, beside the font licences"
+    }
+  },
+  "actionModel": 42,
+  "strikerModel": 43
 }
