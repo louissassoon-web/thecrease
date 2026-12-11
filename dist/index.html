@@ -280,6 +280,7 @@ html[data-view='full'] #game .ball-wheel #galleryHint{position:static;width:auto
 .wicket-film button{flex:none;pointer-events:auto;min-height:44px;background:#173337;color:#fffdf0}
 .arena[data-film='true'] .arena-hud,.arena[data-film='true'] .celebration{visibility:hidden}
 #game:has(.arena[data-film='true']) :is(#fastForwardBtn,#runningPanel,#returnPanel,#actionCover){visibility:hidden}#menuSummary{display:grid;gap:2px;font-size:22px;margin:2px 0 6px}.top-line{display:flex;align-items:baseline;gap:10px;min-width:0;color:var(--muted)}.top-line span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:400 15px/1.3 var(--font-ui)}.top-line b{font-weight:400}.top-line small{flex:none;min-width:62px;text-align:right;font:400 13px/1.3 var(--font-ui);color:var(--muted)}.top-line.now{color:var(--ink);font-size:34px}.top-line.now span{font-size:19px;color:var(--ink)}#declareBtn{width:100%;margin:10px 0 8px}#menuMatch{margin:0 0 10px}
+/* R41: the pitch report and forecast before the toss. */#tossReportBtn{margin-top:.8rem}#tossConditions{margin:.2rem 0 .9rem}#tossBrief h3+.forecast-grid{margin-top:.5rem}
 </style>
 </head>
 <body>
@@ -299,7 +300,7 @@ html[data-view='full'] #game .ball-wheel #galleryHint{position:static;width:auto
 </div><div class="bowling-actions"><button class="secondary" id="watchOverBtn">Watch over</button><button class="secondary" id="simInningsBtn" data-armed="false">Simulate innings</button><button class="secondary" id="pauseSimBtn" hidden>Pause</button></div></div><div id="catchPanel" class="catch-panel" hidden><p id="catchHint"></p><div id="catchChoices" role="group" aria-label="Call for the outfield catch"></div></div><div id="returnPanel" class="running-panel return-panel" hidden role="group" aria-labelledby="returnTitle"><b id="returnTitle" role="status">Run-out chance!</b><div class="return-timer" aria-hidden="true"><span id="returnTimer"></span></div><div class="run-actions"><button id="returnStrikerBtn" class="secondary" aria-pressed="false">Striker’s end</button><button id="returnBowlerBtn" class="secondary" aria-pressed="false">Bowler’s end</button></div><p id="returnHint">Pick an end. Play keeps moving.</p></div><div id="runningPanel" class="running-panel" hidden><b id="runningStatus">Ball in play</b><div class="run-actions"><button class="primary" id="runBtn">Run 2</button><button class="secondary" id="holdBtn">Cancel queued run</button></div><p id="runningHint">Watch the fielder and the throw.</p></div><div class="pad" id="swipePad"><canvas id="inputCanvas"></canvas><div class="pad-label" id="padLabel">Swipe to choose your shot</div><div class="pad-legend" id="strokeLegend">Defend · Push → Full</div></div></section>
  </section>
 </main>
-<dialog id="tossDialog" aria-labelledby="tossTitle"><div class="dialog-head"><h2 id="tossTitle">The toss</h2></div><div class="dialog-content"><div id="tossCoin" class="toss-coin" aria-hidden="true"><span class="coin-face coin-heads">H</span><span class="coin-face coin-tails">T</span></div><p id="tossText" role="status"></p><div class="run-actions"><button id="headsBtn" class="primary">Heads</button><button id="tailsBtn" class="primary">Tails</button></div><div id="tossDecision" class="run-actions" hidden><button id="tossBatBtn" class="primary">Bat first</button><button id="tossBowlBtn" class="primary">Bowl first</button></div><button id="tossContinueBtn" class="primary" hidden>Continue to match</button></div></dialog>
+<dialog id="tossDialog" aria-labelledby="tossTitle"><div class="dialog-head"><h2 id="tossTitle">The toss</h2></div><div class="dialog-content"><div id="tossBrief" class="conditions-panel" hidden><p class="condition-place" id="tossVenue"></p><h3 id="tossSurface"></h3><ul id="tossLines"></ul><p id="tossBall"></p><h3>Forecast</h3><div id="tossForecast" class="forecast-grid"></div><button id="tossBriefBtn" class="primary">To the toss</button></div><div id="tossCall"><div id="tossCoin" class="toss-coin" aria-hidden="true"><span class="coin-face coin-heads">H</span><span class="coin-face coin-tails">T</span></div><p id="tossText" role="status"></p><p id="tossConditions" class="notice"></p><div class="run-actions"><button id="headsBtn" class="primary">Heads</button><button id="tailsBtn" class="primary">Tails</button></div><div id="tossDecision" class="run-actions" hidden><button id="tossBatBtn" class="primary">Bat first</button><button id="tossBowlBtn" class="primary">Bowl first</button></div><button id="tossContinueBtn" class="primary" hidden>Continue to match</button><button id="tossReportBtn" class="secondary">Pitch and forecast</button></div></div></dialog>
 <dialog id="menuDialog" aria-labelledby="menuTitle"><div class="dialog-head"><h2 id="menuTitle">Game paused</h2><button class="iconbtn close-dialog" aria-label="Close menu">×</button></div><div class="dialog-content"><div class="score-hero" id="menuSummary"></div><p id="menuMatch"></p><button class="primary" id="updateBtn" hidden>Update ready · Reload the game</button><button class="secondary" id="declareBtn" hidden>Declare this innings</button><p id="declarationHint" class="notice" hidden></p><div class="menu-group"><button class="primary" id="resumeBtn" autofocus>Continue match</button><button class="secondary" id="menuHelpBtn">How to play</button></div><div class="dialog-actions"><button class="secondary" id="menuScoreBtn">Full scorecard</button><button class="secondary" id="pitchBtn">Pitch report</button><button class="secondary" id="forecastBtn">Weather forecast</button><button class="secondary" id="leagueBtn">League table</button><button class="secondary" id="shopBtn">Stadium &amp; kit shop</button><button class="secondary" id="playersBtn">Player profiles</button></div><div class="dialog-actions"><button class="secondary" id="recordBtn">Play-test recorder</button><button class="secondary" id="settingsBtn">Settings</button><button class="secondary" id="newGameBtn">Format &amp; team</button></div><details class="save-details"><summary>Sharing &amp; saves</summary><p><span id="menuCoins"></span> · <span id="menuVenue"></span></p><div class="save-actions"><button class="secondary" id="shareBtn">Share game</button><button class="secondary" id="exportBtn">Export save</button><button class="secondary" id="importBtn">Import save</button><button class="secondary" id="recoveryOpenBtn" hidden>Export recovery backup</button></div><input id="fileInput" type="file" accept=".json,application/json"></details><button class="secondary" id="installBtn" hidden>Install this game</button><p class="notice" id="offlineStatus"></p><div class="rule"></div><button class="textbtn" id="legacyBtn" hidden>Resume saved practice innings</button><p id="saveStatus" class="notice"></p><p id="statusMessage" role="status"></p></div></dialog>
 <dialog id="recordDialog" aria-labelledby="recordHeading"><div class="dialog-head"><h2 id="recordHeading">Play-test recorder</h2><button class="iconbtn close-dialog" aria-label="Resume match">×</button></div><div class="dialog-content">
 <p>Record your batting swipes, bowling releases and outcomes on this device. Export a session to compare technique with friends.</p>
@@ -868,13 +869,13 @@ INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
 DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
 FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
-</pre></details><div class="dialog-actions"><button id="settingsResumeBtn" class="primary">Resume game</button></div></div></dialog>
+</pre></details><details class="font-credits"><summary>Motion capture</summary><p>Players run with a stride taken from the Carnegie Mellon University Graphics Lab Motion Capture Database. The data used in this project was obtained from mocap.cs.cmu.edu. The database was created with funding from NSF EIA-0196217. The bowler's action and the striker's stance and strokes follow measurements taken from stock films on Pexels.</p></details><div class="dialog-actions"><button id="settingsResumeBtn" class="primary">Resume game</button></div></div></dialog>
 <dialog id="restartDialog" aria-labelledby="restartTitle"><div class="dialog-head"><h2 id="restartTitle">Restart match?</h2></div><div class="dialog-content"><p id="restartDescription"></p><div class="dialog-actions"><button id="confirmRestartBtn" class="primary">Restart match</button><button id="cancelRestartBtn" class="secondary">Keep playing</button></div></div></dialog>
 <dialog id="shareDialog" aria-labelledby="shareTitle"><div class="dialog-head"><h2 id="shareTitle">Share game</h2><button class="iconbtn close-dialog" aria-label="Close sharing">×</button></div><div class="dialog-content"><p>Anyone with the testing link can play. Each browser has its own matches and saves.</p><label class="select-label" for="gameLink">Game link</label><input id="gameLink" readonly style="width:100%;padding:12px;font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line)"><div class="dialog-actions"><button class="primary" id="shareGameBtn">Share game</button><button class="secondary" id="copyLinkBtn">Copy game link</button><button class="secondary" id="copyTestBtn">Copy details of this ball</button></div><p id="shareStatus" role="status"></p><p>When a shot looks wrong, copy the ball details and send them with what you expected. A screen recording helps with movement or graphics.</p><p class="notice">Build 35. Your save is not included in the game link or ball details.</p></div></dialog>
 <dialog id="helpDialog" aria-labelledby="helpTitle"><div class="dialog-head"><h2 id="helpTitle">How to play</h2><button class="iconbtn close-dialog" aria-label="Close instructions">×</button></div><div class="dialog-content">
 <button id="helpDemoBtn" class="primary">Show me how</button>
 <dl class="help-grid quick-help">
-<dt>Bat</dt><dd>Watch the ball. Swipe towards your shot. Lift when it reaches the bat.</dd>
+<dt>Bat</dt><dd>Watch the ball. Swipe towards your shot. Lift when it reaches the bat. A swipe let go far too early does not count: go again.</dd>
 <dt>Hit high</dt><dd>Pull back, then swipe forwards. A short swipe defends. No swipe leaves the ball.</dd>
 <dt>Bowl</dt><dd>Swipe sideways to aim. Pick a ball. Hold, then flick up as the arm comes over. Earlier is fuller. Later is shorter.</dd>
 <dt>Run</dt><dd>The first safe run starts for you. Tap Run 2 or Run 3. Three is the limit. Tap Hold to cancel a run that has not started.</dd>
@@ -1431,19 +1432,21 @@ globalThis.Cricket = (() => {
    const name=Shot.describe(angle,mode,{archetype,lengthName,contactH:height,scoringVersion}),sweep=['Sweep','Slog sweep','Paddle sweep'].includes(name),paddle=name==='Paddle sweep',slog=name==='Slog sweep',late=scoringVersion>=8&&name==='Late cut',upper=name==='Upper cut',pull=name==='Pull'||name==='Hook',cut=name==='Square cut'||name==='Late cut'||upper,glance=name==='Leg glance',defend=mode==='defend',punch=scoringVersion>=15&&name==='Back-foot punch',hook=scoringVersion>=15&&name==='Hook',back=!sweep&&!(scoringVersion>=15&&name==='Forward defence')&&!(scoringVersion>=16&&['Straight drive','Off drive','Cover drive','On drive','Square drive'].includes(name))&&(lengthName==='good'||lengthName==='short'||late),yorker=lengthName==='yorker',drive=!sweep&&!pull&&!cut&&!glance;
    const time=age===null?(ballT<0?(aiming?-340:-900):Math.min(aiming?-8:-240,(ballT-1)*duration)):age,
     // R40: the feet go to the ball when it arrives, even when the hands are early or late. `footLead` is how far the legs run ahead of the stroke.
-    legTime=scoringVersion>=40?time+footLead:time,recover=smooth((time-850)/650),calibrated=scoringVersion>=22,footPlant=smooth((legTime+570)/490)*(1-recover),plant=calibrated?smooth((legTime+500)/420)*(1-recover):footPlant,hipTurn=smooth((time+210)/390)*(1-recover),chestTurn=smooth((time+125)/445)*(1-recover),weight=plant;
+    legTime=scoringVersion>=40?time+footLead:time,recover=smooth((time-850)/650),calibrated=scoringVersion>=22,footPlant=smooth((legTime+570)/490)*(1-recover),plant=calibrated?smooth((legTime+500)/420)*(1-recover):footPlant,hipTurn=smooth((time+210)/390)*(1-recover),chestTurn=smooth((time+125)/445)*(1-recover),weight=plant,
+    // R43: shaped on films of batters. He stands bent over his bat with his hips back, and on a front-foot stroke his weight goes through onto the front leg.
+    v43=scoringVersion>=43,resting=v43?Math.max(1-smooth((time+900)/260),smooth((time-1240)/260)):0,through=v43&&!back&&drive&&!yorker?(defend?.5:1)*smooth((legTime+160)/160)*(1-recover):0;
    const intent=scoringVersion>=8?clamp(effort,.25,1):1,totalTurn=(punch?.22:hook?1.34:late?-.30:cut?-.62:pull?1.13:paddle?.24:sweep?.50:glance?.20:defend?.06:angle*.004+.16)*(scoringVersion>=8?lerp(.72,1,intent):1),yaw=1.36+totalTurn*chestTurn,hipYaw=1.36+totalTurn*hipTurn*.68;
    const side=v(Math.cos(yaw),0,Math.sin(yaw)),front=v(Math.sin(yaw),0,-Math.cos(yaw)),hipSide=v(Math.cos(hipYaw),0,Math.sin(hipYaw));
    const strikeHeight=contactHeight??height,lateReach=contactZ===null?0:clamp((-contactZ-.12)/.9,0,1),rawContactStep=contactZ===null?0:(contactZ-(sweep?.55:back?-.04:.11))*.60*plant*(1-smooth(time/300)),contactStep=scoringVersion>=34?clamp(rawContactStep,-.50,.55):rawContactStep;
-   const shiftX=(scoringVersion>=10?clamp(line+.30,-.5,.9)*.84:clamp(line+.12,-.5,.9)*.63)*plant,shiftZ=(back?(punch?-.22:-.13):drive?.20:.06)*plant+contactStep,crouch=(sweep?(scoringVersion>=8?.47:.40)*smooth((time+450)/390)*(1-recover):(yorker?.14:late?clamp((1.05-height)*.18,.035,.19):back?.05:.08)*plant)+.32*avoid;
-   const pelvis=v(shiftX,.90-crouch,shiftZ),leftHip=add(pelvis,mul(hipSide,.135)),rightHip=add(pelvis,mul(hipSide,-.135));
+   const shiftX=(scoringVersion>=10?clamp(line+.30,-.5,.9)*.84:clamp(line+.12,-.5,.9)*.63)*plant,shiftZ=(back?(punch?-.22:-.13):drive?.20:.06)*plant+contactStep+.07*through,crouch=(sweep?(scoringVersion>=8?.47:.40)*smooth((time+450)/390)*(1-recover):(yorker?.14:late?clamp((1.05-height)*.18,.035,.19):back?.05:.08)*plant)+.32*avoid+.03*through+.02*resting;
+   const pelvis=v(shiftX-(v43?.06*(1-plant):0),.90-crouch,shiftZ),leftHip=add(pelvis,mul(hipSide,.135)),rightHip=add(pelvis,mul(hipSide,-.135));
    const step=smooth((legTime+570)/485),footLift=legTime< -85?Math.sin(step*Math.PI)*.075*(1-recover):0;
    const frontFoot=v(.095+shiftX*.92,.06+(back?0:footLift),.20+(back?(punch?-.17:-.07):drive?.43:sweep?.31:.13)*(calibrated?footPlant:plant)+contactStep),backFoot=v(-.11+shiftX*.50,.06+(back?footLift:hipTurn*.035),-.26-(back?(punch?.24:.18):0)*(calibrated?footPlant:plant)+contactStep);
    const kneePole=add(leftHip,v(.45,-.22,.43)),rightPole=mix(add(rightHip,v(.55,-.22,.1)),add(rightHip,v(.1,-.85,.4)),sweep?smooth((plant-.15)/.65):0);
    const leftLeg=ik(leftHip,frontFoot,THIGH,SHIN,kneePole),rightLeg=ik(rightHip,backFoot,THIGH,SHIN,rightPole);
    // R40: a batter getting under a short ball folds at the waist and drops his hands, as well as bending his knees.
    const duck=scoringVersion>=40?smooth(avoid):0;
-   let shoulders=add(pelvis,v(.07+.13*plant,.49+(height>1.5?.06*plant:0)-.11*duck,(back?.015:drive?.10:sweep?.11:.035)*plant+.17*duck));
+   let shoulders=add(pelvis,v(v43?.20+.02*plant+.115*resting:.07+.13*plant,(v43?.455-.08*resting:.49)+(height>1.5?.06*plant:0)-.11*duck,(back?.015:drive?.10:sweep?.11:.035)*plant+.05*through+.17*duck));
    let leftShoulder=add(shoulders,mul(side,.205)),rightShoulder=add(shoulders,mul(side,-.205));
    const a=angle*Math.PI/180,ray=v(Math.sin(a),0,Math.cos(a));
    let direction,contactDir;
@@ -1451,17 +1454,24 @@ globalThis.Cricket = (() => {
     const baseYaw=cut?2.77:hook?.20:pull?.36:-.79-lateReach*.85,turn=-1,arc=late?.43:paddle?.48:scoringVersion>=8?lerp(.72,1,intent):1,heading=track([[-900,0],[-560,baseYaw-turn*1.1*arc],[-180,baseYaw-turn*.88*arc],[0,baseYaw],[230,baseYaw+turn*1.65*arc],[530,baseYaw+turn*2.0*arc],[850,baseYaw+turn*2.0*arc],[1500,0]],time);
     const atContact=late?-Math.asin(clamp((.9-height)/.60,.08,.96)):sweep?-.07:hook?.18:upper?.25:-.10,elevation=track([[-900,-1.33],[-560,sweep?.28:late?.40:1.10],[-180,sweep?.16:late?.24:.88],[0,atContact],[230,slog?.43:hook?.55:upper?.62:sweep?.08:late?.04:.15],[530,slog?.82:upper?.88:sweep?.24:late?.20:.50],[850,slog?.82:upper?.88:sweep?.24:late?.20:.50],[1500,-1.33]],time),contactElevation=scoringVersion>=8?atContact:-.10;
     direction=v(Math.sin(heading)*Math.cos(elevation),Math.sin(elevation),Math.cos(heading)*Math.cos(elevation));contactDir=v(Math.sin(baseYaw)*Math.cos(contactElevation),Math.sin(contactElevation),Math.cos(baseYaw)*Math.cos(contactElevation));
+    // R43: a cut or a pull begins with the same lift straight back as a drive, and turns to its own backlift from there.
+    if(v43&&!sweep&&time< -400){const lift=track([[-900,.03],[-590,-1.45],[-300,-2.48]],time);direction=unit(mix(unit(v(.10,-Math.cos(lift),Math.sin(lift))),direction,smooth((time+640)/240)));}
    }else{
-    const follow=defend?.12:punch?.90:glance?.40:mode==='loft'?3.08:2.78;
+    // R43: a drive finishes over the shoulder, as the films' do, where it used to stop with the bat upright.
+    const follow=defend?.12:punch?.90:glance?.40:mode==='loft'?(v43?3.85:3.08):v43?3.35:2.78;
     const impactAngle=.07-lateReach*1.10,theta=track([[-900,.03],[-590,-1.45],[-300,-2.48],[-180,-2.58],[0,impactAngle],[180,follow*.82],[420,follow],[850,follow],[1500,.03]],time);
     const strokeRay=unit(mix(v(0,0,1),ray,.65));direction=add(mul(strokeRay,Math.sin(theta)),v(.10,-Math.cos(theta),0));direction=unit(direction);contactDir=unit(add(mul(strokeRay,Math.sin(impactAngle)),v(.10,-Math.cos(impactAngle),0)));
    }
+   // R43: at rest the bat is grounded by the back foot, and it is lifted straight back from there.
+   if(resting>0)direction=unit(mix(direction,v(.0995,-.955,-.28),resting));
    if(duck)direction=unit(mix(direction,v(.2,-.55,.8),duck));
    let bladeContact=.70-Math.min(.16,Math.max(.012,strikeHeight-.035)/Math.max(.08,-contactDir.y));
    // R40: `miss` moves the bat's target off the ball, so a stroke that does not connect is drawn beside or under it. The feet do not move.
    const hit=v(clamp(line+.47+(miss?.x||0),-.4,1.55),Math.max(.04,strikeHeight+(miss?.h||0)),contactZ??(sweep?.55:back?-.04:.11)),contactGrip=sub(hit,mul(contactDir,bladeContact));
-   const lift=scoringVersion>=17&&mode==='loft'?.12:0,restGrip=v(.32,.745,.025),loadedGrip=sweep?v(.48+shiftX*.65,.96-.18*plant+lift,-.03):v(.26+shiftX*.7,1.10+lift,-.16+shiftZ*.6);
+   const lift=scoringVersion>=17&&mode==='loft'?.12:0,restGrip=v43?v(.24,.685,-.03):v(.32,.745,.025),loadedGrip=sweep?v(.48+shiftX*.65,.96-.18*plant+lift,-.03):v(.26+shiftX*.7,(v43?1.04:1.10)+lift,-.16+shiftZ*.6);
    let extension=add(contactGrip,add(mul(ray,defend?.025:punch?.055:.15),v(defend?0:-.07,defend?.025:punch?.10:.20,0)));
+   // R43: his chest is lower over the ball, so after a drive the hands are carried up in front of it; left to the shoulder guard below, they were shoved out as they met it.
+   if(v43&&drive&&!defend&&!punch)extension.x=Math.max(extension.x,shoulders.x+.16);
    if(cut||pull)extension=v(.65+shiftX,contactGrip.y-.035,.18+shiftZ);if(sweep)extension=v(.55+shiftX,contactGrip.y+.015,.22+shiftZ);
    const preContact=mix(loadedGrip,contactGrip,.52);if(height>1.2)preContact.x=Math.max(preContact.x,Math.max(leftShoulder.x,rightShoulder.x)+.24);
    let finishGrip=v(.46+shiftX,1.43,.25+shiftZ);if(cut)finishGrip=v(.50+shiftX,upper?1.44:1.25,.25+shiftZ);if(pull)finishGrip=v(.36+shiftX,hook?1.52:1.24,.10+shiftZ);if(punch)finishGrip=add(contactGrip,v(0,.12,.11));if(sweep)finishGrip=v(.40+shiftX,slog?.89:.55,.16+shiftZ);if(defend||glance||late||paddle)finishGrip=add(contactGrip,v(0,late?.13:.035,late?.15:.06));
@@ -1484,6 +1494,8 @@ globalThis.Cricket = (() => {
     }
     direction=unit(mix(original,unit(sub(hit,grip)),align));bladeContact=lerp(bladeContact,clamp(length(sub(hit,grip)),.11,.70),align);
    }
+   // R43: the bat's toe does not go into the ground.
+   if(v43){const low=grip.y+direction.y*.70;if(low<0)grip.y-=low;}
    const leftWrist=add(grip,mul(direction,-.025)),rightWrist=add(grip,mul(direction,.07));
    const highElbow=(drive||defend)&&time> -300&&time<450?smooth((time+300)/210)*(1-smooth((time-130)/320)):0;
    // Transport the elbow plane with the shoulder-to-wrist axis. A fixed pole
@@ -1491,7 +1503,7 @@ globalThis.Cricket = (() => {
    const armPole=(root,wrist,theta)=>{const axis=unit(sub(wrist,root)),k=v(0,-axis.z,axis.y),base=v(0,Math.cos(theta),Math.sin(theta)),bend=add(base,add(cross(k,base),mul(cross(k,cross(k,base)),1/Math.max(.015,1+axis.x))));return add(root,bend);};
    const leftPole=armPole(leftShoulder,leftWrist,lerp(2.1,1.45,highElbow)),rightArmPole=armPole(rightShoulder,rightWrist,3.8);
    const leftArm=ik(leftShoulder,leftWrist,UPPER_ARM,FOREARM,leftPole),rightArm=ik(rightShoulder,rightWrist,UPPER_ARM,FOREARM,rightArmPole);
-   const head=add(shoulders,v(.025,.223-.05*duck,.07+(!back?.045*plant:0)+.06*duck)),knob=add(grip,mul(direction,-.13)),bladeTop=add(grip,mul(direction,.11)),toe=add(grip,mul(direction,.70)),sweetSpot=add(grip,mul(direction,.54));
+   const head=add(shoulders,v(v43?.055:.025,(v43?.212:.223)-.05*duck,.07+(!back?.045*plant:0)+.06*duck)),knob=add(grip,mul(direction,-.13)),bladeTop=add(grip,mul(direction,.11)),toe=add(grip,mul(direction,.70)),sweetSpot=add(grip,mul(direction,.54));
    const faceAim=unit(add(ray,v(0,mode==='loft'&&!late&&!paddle?.40:-(cut||pull||sweep?.18:.08),0)));let batFace=sub(faceAim,mul(direction,dot(faceAim,direction)));if(length(batFace)<.08)batFace=v(0,0,1);batFace=unit(batFace);const batWidth=unit(cross(direction,batFace));batFace=unit(cross(batWidth,direction));
    return{name,side,front,hipSide,pelvis,shoulders,head,leftShoulder,rightShoulder,leftHip,rightHip,leftKnee:leftLeg.joint,rightKnee:rightLeg.joint,leftAnkle:leftLeg.end,rightAnkle:rightLeg.end,leftElbow:leftArm.joint,rightElbow:rightArm.joint,leftWrist:leftArm.end,rightWrist:rightArm.end,grip,knob,bladeTop,toe,sweetSpot,contactPoint:add(grip,mul(direction,bladeContact)),batWidth,batFace,direction,weight,yaw,hipYaw,headLook:unit(v(clamp(line,-.5,.8)*.22,-.08-(height<.5?.22*plant:0),1)),phase:time< -180?'prepare':time<0?'downswing':time<850?'follow-through':'recover'};
   }
@@ -1917,12 +1929,12 @@ globalThis.Cricket = (() => {
      for(const b of m.bowlers)if(!BOWLERS.some(t=>t.id===b.archetype)||typeof b.name!=='string'||b.name.length>32)throw Error('Invalid bowler');
     }
     if(!['ready','flight','inPlay','result','finished'].includes(state.phase)||!Number.isFinite(state.elapsed)||state.elapsed< -850||state.elapsed>10000||!Number.isFinite(state.resultAge)||state.resultAge<0||state.resultAge>30000)throw Error('Invalid delivery clock');
-    const m=Contest.current(c),p=state.pending;if(['flight','inPlay'].includes(state.phase)){if(c.phase!=='play'||!p||p.bowler!==Innings.bowler(m)||!['speed','duration','bounceT','length','line','kick','swing','releaseX','contactH','preTime','postTime','releaseH'].every(k=>Number.isFinite(p[k]))||p.duration<800||p.duration>4000||![5,6,7,8,9,10,11,12,13,15,16,17,19,20,22,23,24,25,26,27,34,35,37,38,39,40].includes(p.scoringVersion))throw Error('Invalid pending delivery');}
+    const m=Contest.current(c),p=state.pending;if(['flight','inPlay'].includes(state.phase)){if(c.phase!=='play'||!p||p.bowler!==Innings.bowler(m)||!['speed','duration','bounceT','length','line','kick','swing','releaseX','contactH','preTime','postTime','releaseH'].every(k=>Number.isFinite(p[k]))||p.duration<800||p.duration>4000||![5,6,7,8,9,10,11,12,13,15,16,17,19,20,22,23,24,25,26,27,34,35,37,38,39,40,41,43].includes(p.scoringVersion))throw Error('Invalid pending delivery');}
     if(state.fieldBrief!==undefined&&typeof state.fieldBrief!=='boolean'||state.fieldBrief&&(state.phase!=='flight'||state.elapsed!==-850||!Number.isFinite(state.briefAge)||state.briefAge<0||state.briefAge>15000))throw Error('Invalid pre-delivery pause');
     if(state.introducedBatters!==undefined&&(!Array.isArray(state.introducedBatters)||state.introducedBatters.length>11||state.introducedBatters.some(i=>!Number.isInteger(i)||i<0||i>10)))throw Error('Invalid saved player introductions');if(state.reward!==undefined&&![0,300,500].includes(state.reward))throw Error('Invalid saved reward');if(state.briefCards!==undefined&&!Broadcast.valid(state.briefCards))throw Error('Invalid saved introduction');if(state.ballBridge!==undefined&&state.ballBridge!==null&&(!['x','z','h'].every(k=>Number.isFinite(state.ballBridge.from?.[k]))||!Number.isFinite(state.ballBridge.duration)||state.ballBridge.duration<.08||state.ballBridge.duration>.22||state.ballBridge.startAt!==undefined&&(!Number.isFinite(state.ballBridge.startAt)||state.ballBridge.startAt<0||state.ballBridge.startAt>30)))throw Error('Invalid saved ball transition');if(p?.scoringVersion>=19&&(!Players.valid(p.batterProfile,format)||!Players.validBowler(p.bowlerProfile)))throw Error('Invalid saved player profile');
     if(p?.scoringVersion>=13&&(!Weather.valid(p.weather)||JSON.stringify(p.weather)!==JSON.stringify(p.conditions?.weather)))throw Error('Invalid saved weather');
     if(p?.scoringVersion>=12){const sign=Hand.sign(p),field=p.savedField;if(!Array.isArray(field)||!Tactics.legal(field.map(f=>({...f,a:f.a*sign})),m)||typeof p.fieldNote!=='string'||p.fieldNote.length>140)throw Error('Invalid saved field');}
-    if(state.phase==='inPlay'){const r=state.live;if(!r||r.rulesVersion!==10||![10,11,12,13,15,16,17,19,20,22,23,24,25,26,27,34,35,37,38,39,40].includes(p.scoringVersion)||r.batter!==m.striker||r.nonStriker!==m.nonStriker||r.play?.teamVersion!==10||!Number.isFinite(r.decisionTime)||r.decisionTime<0||r.decisionTime>29||!Number.isInteger(r.rngState)||r.rngState<0||r.rngState>4294967295||r.runs!==r.batRuns+Object.values(r.extrasDetail).reduce((a,b)=>a+b,0))throw Error('Invalid live ball');const legs=r.play.running?.legs||[],commands=r.play.running?.commands||[];if(legs.length>(p.scoringVersion===34?100:p.scoringVersion>=15?3:5)||p.scoringVersion>=15&&r.play.running&&(r.play.running.version!==(p.scoringVersion>=35?35:p.scoringVersion>=34?34:15)||!Number.isInteger(r.play.running.maxRuns)||r.play.running.maxRuns<0||r.play.running.maxRuns>(p.scoringVersion===34?100:3))||legs.some((l,i)=>!Number.isFinite(l.start)||!Number.isFinite(l.end)||l.start<0||l.end<=l.start||i&&l.start<legs[i-1].end)||commands.length>100||commands.some(x=>!['run','hold'].includes(x.kind)||!Number.isFinite(x.time)||x.time<0||x.time>30))throw Error('Invalid running decisions');}
+    if(state.phase==='inPlay'){const r=state.live;if(!r||r.rulesVersion!==10||![10,11,12,13,15,16,17,19,20,22,23,24,25,26,27,34,35,37,38,39,40,41,43].includes(p.scoringVersion)||r.batter!==m.striker||r.nonStriker!==m.nonStriker||r.play?.teamVersion!==10||!Number.isFinite(r.decisionTime)||r.decisionTime<0||r.decisionTime>29||!Number.isInteger(r.rngState)||r.rngState<0||r.rngState>4294967295||r.runs!==r.batRuns+Object.values(r.extrasDetail).reduce((a,b)=>a+b,0))throw Error('Invalid live ball');const legs=r.play.running?.legs||[],commands=r.play.running?.commands||[];if(legs.length>(p.scoringVersion===34?100:p.scoringVersion>=15?3:5)||p.scoringVersion>=15&&r.play.running&&(r.play.running.version!==(p.scoringVersion>=35?35:p.scoringVersion>=34?34:15)||!Number.isInteger(r.play.running.maxRuns)||r.play.running.maxRuns<0||r.play.running.maxRuns>(p.scoringVersion===34?100:3))||legs.some((l,i)=>!Number.isFinite(l.start)||!Number.isFinite(l.end)||l.start<0||l.end<=l.start||i&&l.start<legs[i-1].end)||commands.length>100||commands.some(x=>!['run','hold'].includes(x.kind)||!Number.isFinite(x.time)||x.time<0||x.time>30))throw Error('Invalid running decisions');}
     if(state.shot&&(!['ground','loft','defend'].includes(state.shot.mode)||!Number.isFinite(state.shot.angle)||Math.abs(state.shot.angle)>180||!Number.isFinite(state.shot.error)||Math.abs(state.shot.error)>10000))throw Error('Invalid saved shot');
     if(state.botInput){const input=state.botInput;if(!Number.isInteger(input.rngState)||input.rngState<0||input.rngState>4294967295||input.shot&&(!['ground','loft','defend'].includes(input.shot.mode)||!Number.isFinite(input.shot.angle)||Math.abs(input.shot.angle)>180||!Number.isFinite(input.shot.error)||Math.abs(input.shot.error)>10000))throw Error('Invalid opposition shot');}
     for(const shot of [state.shot,state.botInput?.shot])if(shot?.effort!==undefined&&(!Number.isFinite(shot.effort)||shot.effort<0||shot.effort>1))throw Error('Invalid stroke strength');
@@ -2314,8 +2326,11 @@ globalThis.Cricket = (() => {
   duration(result){const last=this.sequence(result).at(-1);return last?last.start+last.duration:0;},
   celebration(result,age){if(!Number.isFinite(age))return null;const e=this.sequence(result).find(e=>age>=e.start&&age<e.start+e.duration);if(!e)return null;const time=age-e.start,prominent=result.presentationVersion>=18;return{...e,time,alpha:BatterRig.smooth(time/(prominent?450:320))*BatterRig.smooth((e.duration-time)/(prominent?600:450))};}
  };
- BatterRig.salute=function(p,amount,hand='right'){
-  if(!amount)return p;const {v,add,sub,mul,unit,mix,ik,cross}=this,sign=hand==='left'?-1:1,k=clamp(amount,0,1),grip=mix(p.grip,add(p.rightShoulder,v(sign*.25,.36,.06)),k),direction=unit(mix(p.direction,unit(v(sign*.24,.96,.04)),k)),face=unit(cross(cross(direction,v(0,0,1)),direction));
+ BatterRig.salute=function(p,amount,hand='right',stand=false){
+  if(!amount)return p;const {v,add,sub,mul,unit,mix,ik,cross}=this,sign=hand==='left'?-1:1,k=clamp(amount,0,1);
+  // R43: a batter who stands bent over his bat straightens up to raise it.
+  if(stand){const rise=mul(sub(add(p.pelvis,v(sign*.07,.49,0)),p.shoulders),this.smooth(k));p={...p,shoulders:add(p.shoulders,rise),leftShoulder:add(p.leftShoulder,rise),rightShoulder:add(p.rightShoulder,rise),head:add(p.head,rise)};}
+  const grip=mix(p.grip,add(p.rightShoulder,v(sign*.25,.36,.06)),k),direction=unit(mix(p.direction,unit(v(sign*.24,.96,.04)),k)),face=unit(cross(cross(direction,v(0,0,1)),direction));
   const leftTarget=mix(p.leftWrist,add(p.leftShoulder,v(-sign*.08,-.48,.03)),k),rightTarget=add(grip,mul(direction,.07)),left=ik(p.leftShoulder,leftTarget,.31,.28,add(p.leftShoulder,v(-sign*.4,-.25,.2))),right=ik(p.rightShoulder,rightTarget,.31,.28,add(p.rightShoulder,v(sign*.45,.05,.15)));
   return{...p,grip,direction,batFace:face,batWidth:unit(cross(direction,face)),leftWrist:left.end,leftElbow:left.joint,rightWrist:right.end,rightElbow:right.joint,knob:sub(grip,mul(direction,.13)),bladeTop:add(grip,mul(direction,.11)),toe:add(grip,mul(direction,.70)),sweetSpot:add(grip,mul(direction,.54))};
  };
@@ -4090,7 +4105,215 @@ Rachin Ravindra|offspin|left|78|91|70|69|70|66|25|57|61`;
   return (r.noBall?this.noBall(ball)+' ':'')+line();
  };
 
- return Object.freeze({R40,Story,Reverse,Rain,TestRhythm,Ends,Execution,ReturnControl,BowlingControl,CatchControl,Catching,FlightInfo,Toss,Appearance,Commentary,Broadcast,Economy,BallView,Players,Presentation,Weather,PreDelivery,Restart,Tactics,Contact,Rules,Running,TeamField,LiveBall,Hand,SoundDesign,Crowd,Stadium,Conditions,Bowling,RNG,Delivery,Shot,Strokes,LegacyShot,ShotV3,Ground,Fielding,BallFlight,NormalBall,View,BatterRig,FielderRig,Match,Save,Squad,Innings,Contest,Opposition,Season,CareerSave,Gesture,Rotation,BOWLERS,FIELDS,clamp,lerp});
+ // --- Revision 41. New deliveries carry scoring version 41; a ball prepared under 40 is resolved as it was. ---
+ // Playing spin late, the owner's note of 10 December 2026. An attacking stroke at a spinner had 234 ms either side of the
+ // ball, against 209 ms at a fast bowler whose ball is in the air two thirds as long: in proportion, spin was the harder
+ // to time, and a stroke played late in the proper way missed and was hit on the pad. The late side of that window is now
+ // 1.3 times as wide, about a sixth of the ball's flight, as it is against pace. This is for the player's own stroke, the
+ // one that carries the raw time his finger lifted: the computer's batters draw their timing from tuned distributions and
+ // are left alone, so his spinners are worth what they were. The early side, defence and what a ball that does beat the
+ // bat goes on to hit are unchanged.
+ const R41={late:1.3},deliveryV40=Innings.delivery,windowV40=Contact.window;
+ Innings.delivery=function(m,options={}){const d=deliveryV40.call(this,m,options);d.ball.scoringVersion=41;return d;};
+ Contact.window=function(ball,batter,input=null){
+  const w=windowV40.call(this,ball,batter,input);
+  return ball.scoringVersion>=41&&Strokes.spin(ball)&&input&&input.rawError!==undefined&&input.mode!=='defend'&&input.error>0?w*R41.late:w;
+ };
+
+ // --- Revision 41: running, from motion capture. ---
+ // One run cycle from the CMU Graphics Lab Motion Capture Database (mocap.cs.cmu.edu), which may be included in products.
+ // The capture (120 frames a second, 4.0 m/s) was cut to one pair of strides, closed into a loop, made left-right symmetric
+ // and scaled to the rig's 0.88 m leg. Values are millimetres in the figure's own frame: to its right, up, forward.
+ // Central joints hold half a cycle, the other half being its mirror image. Left-side joints hold a whole cycle, and the
+ // right side is the left side half a cycle later, mirrored. tools/motion/ rebuilds the numbers from the capture file.
+ // Presentation only: the engine never reads the rig. A caller asks for the captured gait with `motion: 41`; without it
+ // every pose is the one revision 40 drew. The bowler, the umpires, ceremonies and a batter grounding the bat keep theirs.
+ const Gait={
+  run:{n:24,stride:3.2,reach:1.1,period:0.69,source:'CMU Graphics Lab Motion Capture Database, subject 16, trial 45',
+   centre:{pelvis:[10,850,17,14,865,16,11,882,23,9,896,33,9,909,39,12,916,44,14,914,49,11,903,53,10,884,55,5,864,53,-6,849,42,-8,843,26],chest:[11,1266,33,13,1281,31,13,1299,32,11,1314,36,10,1328,42,9,1334,49,7,1332,53,4,1321,55,2,1301,54,-3,1279,54,-9,1265,48,-10,1258,40],head:[13,1402,43,12,1417,41,10,1435,40,7,1450,43,5,1464,48,3,1471,52,1,1468,56,-2,1457,58,-4,1437,60,-7,1416,62,-12,1401,58,-13,1394,50]},
+   left:{hip:[-82,845,18,-76,857,20,-80,874,24,-82,888,31,-82,902,35,-79,906,39,-77,903,43,-79,894,47,-81,877,48,-86,859,46,-97,852,36,-99,848,23,-101,856,16,-105,874,12,-102,890,22,-100,904,35,-100,917,43,-102,925,49,-104,925,55,-102,912,59,-100,892,61,-96,869,60,-85,846,48,-83,839,30],
+    knee:[-145,473,200,-139,509,245,-126,542,276,-115,563,292,-103,569,288,-90,562,276,-80,548,263,-74,530,251,-73,509,248,-68,487,237,-60,465,190,-55,442,124,-54,436,47,-61,452,-31,-66,479,-92,-73,514,-144,-80,549,-180,-83,562,-184,-80,552,-165,-76,521,-124,-81,480,-68,-98,443,-1,-125,421,70,-142,435,143],
+    ankle:[-96,365,-248,-86,305,-165,-77,240,-67,-69,178,49,-66,134,166,-64,112,265,-54,102,309,-37,85,295,-17,64,231,2,56,121,9,57,0,10,60,-120,7,80,-237,-1,113,-335,-15,148,-406,-37,183,-460,-60,233,-513,-82,290,-555,-100,345,-575,-114,394,-566,-118,432,-526,-116,452,-465,-111,444,-394,-104,413,-320],
+    root:[-178,1272,35,-176,1284,21,-175,1300,11,-175,1313,6,-175,1322,6,-176,1328,10,-178,1326,15,-181,1315,18,-184,1296,21,-190,1274,26,-197,1258,29,-199,1251,27,-200,1260,30,-201,1278,41,-200,1298,54,-198,1315,66,-196,1333,79,-194,1340,88,-192,1338,90,-190,1327,91,-188,1306,88,-184,1284,81,-179,1272,68,-178,1266,53],
+    elbow:[-197,1022,-148,-186,1048,-182,-172,1075,-206,-158,1098,-223,-145,1116,-230,-137,1126,-229,-136,1119,-220,-143,1097,-206,-156,1062,-187,-173,1021,-158,-193,985,-122,-207,963,-86,-213,964,-56,-217,978,-28,-224,997,-5,-236,1014,16,-250,1034,31,-261,1045,35,-265,1047,22,-262,1041,2,-256,1026,-20,-246,1009,-43,-227,1001,-74,-212,1003,-109],
+    wrist:[-171,933,53,-170,953,18,-169,976,-8,-168,997,-26,-167,1016,-35,-166,1029,-34,-168,1026,-23,-172,1009,-6,-175,984,18,-178,960,54,-181,944,94,-178,949,132,-172,986,160,-165,1041,177,-162,1090,185,-160,1129,188,-161,1161,188,-160,1170,186,-159,1155,183,-157,1120,181,-161,1068,175,-162,1010,162,-164,960,135,-170,929,96]}},
+  at(g,phase){
+   const n=g.n,h=n/2,x=(phase%1+1)%1*n,i=Math.floor(x),k=x-i,
+    pick=(a,j,sign)=>{const q=(j%n+n)%n*3;return[sign*a[q],a[q+1],a[q+2]];},
+    between=(p,q)=>[(p[0]+(q[0]-p[0])*k)/1000,(p[1]+(q[1]-p[1])*k)/1000,(p[2]+(q[2]-p[2])*k)/1000],
+    half=(a,j)=>{const m=(j%n+n)%n,q=m%h*3,sign=m<h?1:-1;return[sign*a[q],a[q+1],a[q+2]];},
+    centre=a=>between(half(a,i),half(a,i+1)),pair=a=>[between(pick(a,i,1),pick(a,i+1,1)),between(pick(a,i+h,-1),pick(a,i+1+h,-1))];
+   return{pelvis:centre(g.centre.pelvis),chest:centre(g.centre.chest),head:centre(g.centre.head),hips:pair(g.left.hip),knees:pair(g.left.knee),ankles:pair(g.left.ankle),roots:pair(g.left.root),elbows:pair(g.left.elbow),wrists:pair(g.left.wrist)};
+  }
+ };
+ const fielderPoseV40=FielderRig.pose;
+ FielderRig.pose=function(f,time){
+  // A fielder going for a catch turned to the ball only in the last half second, so one who had run back and was waiting
+  // under it stood with his back to it. He now turns as he pulls up, and sets off from facing it in the same way.
+  if(f.motion>=41&&f.faceBall&&!f.bowling){const there=1-BatterRig.smooth(f.gait??(f.moving?1:0));if(there>(f.faceBlend||0))f={...f,faceBlend:there};}
+  const base=fielderPoseV40.call(this,f,time),activity=f.gait??(f.moving?1:0);
+  if(!(f.motion>=41)||f.bowling||f.umpire||f.ceremony||!(activity>0)||f.batting&&(f.moving&&f.progress>.86||f.grounding))return base;
+  const R=BatterRig,{v,add,sub,mul,mix,unit,ik,smooth}=R,{front,side}=base,g=Gait.run,blend=f.actionBlend||0,
+   collect=['pickup','throw','catch','break'].includes(f.action),
+   // The stride gives way to a pick-up or a catch as the hands go to the ball, and to the slide of the bat before the crease.
+   w=smooth(activity)*(collect?1-blend:1)*(f.batting&&f.progress!==undefined?1-smooth((f.progress-.72)/.14):1);
+  if(!(w>0))return base;
+  const m=Gait.at(g,f.travel!==undefined?f.travel/g.stride:time/g.period),
+   p=q=>add(mul(side,q[0]),add(v(0,q[1],0),mul(front,q[2]))),from=(a,b,s=1)=>[(a[0]-b[0])*s,(a[1]-b[1])*s,(a[2]-b[2])*s];
+  const pelvis=mix(base.pelvis,p(m.pelvis),w),
+   hips=[0,1].map(i=>add(pelvis,mix(sub(base.hips[i],base.pelvis),p(from(m.hips[i],m.pelvis,.13/.091)),w))),
+   legs=hips.map((hip,i)=>ik(hip,mix(base.ankles[i],p([m.ankles[i][0],m.ankles[i][1],m.ankles[i][2]*g.reach]),w),.45,.43,add(hip,mix(add(mul(front,.6),v(0,-.3,0)),p(from(m.knees[i],m.hips[i],3)),w)))),
+   // The capture's trunk is shorter than the rig's, so its direction is kept and its length is the rig's. A runner leans a little.
+   shoulders=add(pelvis,mix(sub(base.shoulders,base.pelvis),add(mul(unit(p(from(m.chest,m.pelvis))),.49),mul(front,.05)),w)),
+   roots=[0,1].map(i=>add(shoulders,mix(sub(base.roots[i],base.shoulders),p(from(m.roots[i],m.chest)),w))),
+   // An arm that is throwing keeps its own path and one reaching for the ball leaves the swing as it reaches. A batter
+   // carries the bat low and wide of the hip, where the blade clears the driving thigh, so that arm swings under half as far.
+   weight=i=>f.action==='throw'&&f.throwStage!==undefined?0:w*(f.hands&&f.action!=='run'?1-blend:1),
+   swing=i=>add(roots[i],p(from(m.wrists[i],m.roots[i],1.1))),
+   carry=()=>{const hand=mix(add(pelvis,p([.36,.10,.10])),swing(1),.45);return add(hand,mul(side,Math.max(0,.36-R.dot(sub(hand,pelvis),side))));},
+   hands=[0,1].map(i=>mix(base.targets[i],f.batting&&i===1?carry():swing(i),weight(i))),
+   arms=roots.map((root,i)=>ik(root,hands[i],.31,.28,add(root,mix(add(mul(side,i?.55:-.55),add(mul(front,.12),v(0,-.45,0))),p(from(m.elbows[i],m.roots[i],2)),weight(i))))),
+   tilt=from(m.head,m.chest,.6),head=add(shoulders,mix(sub(base.head,base.shoulders),add(v(0,.225,0),add(mul(side,tilt[0]),mul(front,.035+tilt[2]))),w));
+  return{...base,pelvis,shoulders,head,hips,knees:legs.map(l=>l.joint),ankles:legs.map(l=>l.end),roots,elbows:arms.map(a=>a.joint),wrists:arms.map(a=>a.end),targets:hands};
+ };
+
+ // --- Revision 43: the striker, shaped on films of batters. ---
+ // New deliveries carry scoring version 43, which the rig reads (`v43` in BatterRig): he stands bent over his bat with his
+ // hips back, the bat rests on the ground by the back foot and is lifted straight back from there, on a front-foot stroke
+ // his weight goes through onto a bent front knee with the back leg trailing, and a drive finishes over the shoulder.
+ // Two films of batters set the amounts (tools/motion/README.md). The engine judges a ball that beats the bat against
+ // the batter as he is drawn, so this is a rule change: balls bowled under earlier versions are judged against the
+ // figure they were drawn with.
+ const R43=Object.freeze({scoringVersion:43});
+ const deliveryV41=Innings.delivery;
+ Innings.delivery=function(m,options={}){const d=deliveryV41.call(this,m,options);d.ball.scoringVersion=R43.scoringVersion;return d;};
+ // --- Revision 42: the bowler's action, shaped on a film of a bowler. ---
+ // Until now the bowler ran on the spot, stood upright and wound one arm round at a steady rate. He now runs in on the
+ // captured stride, leaps, lands on the back foot, plants the front foot, brings the front arm down as the trunk comes
+ // over a braced front leg, lets go at the top and follows through. The order and the timing of those events, the lean
+ // of the trunk, the tilt of the shoulders and the paths of both arms as they look from behind were measured from one
+ // slow-motion film of an adult bowler in a net (tools/motion/README.md names it and gives the measurements). The film
+ // was taken from behind, so how far each joint is ahead of or behind the body is set by hand to the proportions of
+ // this rig; the film's left-armer is drawn here as a right-armer and mirrored for a left-armer. He stands taller at
+ // release than the film's bowler, because his hand has to reach the height the game releases the ball from.
+ // Presentation only. The engine and the manual release still read the pose revision 40 drew (they never pass
+ // `deliver`), so the hand height that sets a manually bowled ball is untouched, and while the player holds the ball
+ // the drawn hand is held on that height and on the line of the release point. Along the pitch the hand is where the
+ // arm has brought it, up to 0.35 m from the release point for a yorker or a long hop: under two frames of the ball's travel.
+ // Everything is in metres about the point on the ground under the release: to the bowling-arm side, up, and towards
+ // the batter. Time is seconds from release.
+ const Bowl={
+  takeoff:-.45,back:-.35,front:-.15,speed:5.2,arm:.585,
+  // A shape-preserving cubic through rows of [time, value, ...]: a planted foot stays still and nothing overshoots.
+  at(rows,t){
+   const n=rows.length;if(t<=rows[0][0])return rows[0].slice(1);if(t>=rows[n-1][0])return rows[n-1].slice(1);
+   let i=0;while(rows[i+1][0]<t)i++;
+   const h=rows[i+1][0]-rows[i][0],u=(t-rows[i][0])/h,u2=u*u,u3=u2*u,out=[];
+   for(let c=1;c<rows[0].length;c++){
+    const d=j=>(rows[j+1][c]-rows[j][c])/(rows[j+1][0]-rows[j][0]),
+     m=j=>{if(j===0)return d(0);if(j===n-1)return d(n-2);const a=d(j-1),b=d(j);if(a*b<=0)return 0;const p=rows[j][0]-rows[j-1][0],q=rows[j+1][0]-rows[j][0];return 3*(p+q)/((2*q+p)/a+(q+2*p)/b);};
+    out.push((2*u3-3*u2+1)*rows[i][c]+(u3-2*u2+u)*m(i)*h+(3*u2-2*u3)*rows[i+1][c]+(u3-u2)*m(i+1)*h);
+   }
+   return out;
+  },
+  // The middle of the hips: side, height, forward.
+  pelvis:[[-.45,-.02,.90,-1.74],[-.40,-.03,.95,-1.48],[-.35,-.04,.85,-1.22],[-.30,-.03,.82,-1.02],[-.25,-.02,.82,-.84],[-.20,0,.80,-.68],[-.15,.03,.78,-.52],[-.10,.04,.82,-.385],[-.05,.05,.87,-.245],[0,.055,.92,-.10],[.05,.03,.92,.03],[.10,0,.89,.15],[.20,-.06,.84,.40],[.35,-.12,.86,.72],[.50,-.12,.88,.98],[.65,-.10,.87,1.16],[.85,-.04,.85,1.28],[1,0,.845,1.30]],
+  // The ankles: [0] the back foot, on the bowling-arm side, and [1] the front foot.
+  feet:[
+   [[-.45,.04,.36,-2.01],[-.40,.06,.20,-1.48],[-.35,.07,.055,-1],[-.19,.07,.055,-1],[-.15,.07,.09,-.98],[-.10,.08,.11,-.88],[-.05,.10,.16,-.74],[0,.13,.28,-.58],[.05,.15,.40,-.36],[.10,.13,.42,-.10],[.16,.10,.28,.30],[.21,.08,.12,.66],[.24,.06,.055,.78],[.46,.06,.055,.78],[.52,.07,.12,.84],[.66,.10,.10,1.14],[.80,.13,.055,1.30],[1,.13,.055,1.30]],
+   [[-.45,-.05,.095,-2.05],[-.40,-.12,.30,-1.72],[-.35,-.14,.40,-1.20],[-.28,-.14,.48,-.74],[-.22,-.12,.38,-.32],[-.17,-.09,.15,-.05],[-.15,-.08,.07,.02],[-.13,-.08,.055,.02],[.16,-.08,.055,.02],[.22,-.08,.14,.06],[.30,-.09,.22,.45],[.40,-.11,.14,1],[.47,-.12,.07,1.28],[.50,-.13,.055,1.33],[1,-.13,.055,1.33]]],
+  // Degrees. The trunk leans away from the bowling arm and forward. The shoulders and the hips turn (positive with the
+  // bowling side drawn back, as he lands side-on) and the shoulders tilt (positive with the bowling shoulder high).
+  trunk:[[-.45,0,8],[-.35,-5,-8],[-.27,-8,-13],[-.15,0,-4],[-.10,10,3],[-.05,18,10],[0,23,17],[.05,26,38],[.10,26,58],[.18,22,66],[.25,18,66],[.33,12,56],[.42,6,40],[.55,2,20],[.75,0,6],[.9,0,4]],
+  shoulders:[[-.45,10,0],[-.35,50,-12],[-.27,60,-16],[-.15,46,-12],[-.10,28,6],[-.07,19,20],[-.05,12,30],[-.022,2,42],[0,-8,52],[.03,-22,56],[.06,-36,52],[.10,-52,34],[.15,-62,5],[.20,-62,-30],[.30,-40,-26],[.45,-12,-8],[.65,0,0]],
+  hips:[[-.45,0],[-.35,38],[-.27,42],[-.15,26],[-.05,4],[0,-10],[.10,-32],[.20,-30],[.35,-10],[.5,0]],
+  // The front arm's wrist from its shoulder: it reaches up at the target as he lands, then pulls down past the hip.
+  lead:[[-.58,-.03,-.25,.20],[-.50,.30,-.04,.24],[-.45,.22,.13,.22],[-.40,.20,.22,.16],[-.35,.27,.24,.10],[-.30,.22,.29,.12],[-.25,.12,.19,.25],[-.21,.05,-.08,.38],[-.15,-.18,-.30,.40],[-.10,-.14,-.45,.26],[-.05,-.17,-.49,.06],[0,-.13,-.50,-.10],[.05,-.06,-.44,-.26],[.10,-.02,-.34,-.36],[.18,-.06,-.18,-.42],[.30,-.10,-.32,-.20],[.45,-.06,-.50,.05],[.65,-.04,-.55,.12]],
+  // The bowling arm's wrist from its shoulder as he gathers: the ball comes from the chin down past the thigh.
+  gather:[[-.58,.03,-.25,-.15],[-.50,0,-.05,.22],[-.45,-.18,.13,.22],[-.40,-.17,.16,.22],[-.35,-.16,.08,.24],[-.27,-.14,0,.24],[-.23,-.10,-.10,.22],[-.20,0,-.50,.08],[-.18,0,-.585,0]],
+  // Then the arm goes round: degrees from hanging straight down, back and over. In the film it is level behind him
+  // 0.07 s before release and upright at release, so a full turn at that rate would take `turn` seconds.
+  turn:.28,
+  swing:[[-.18,0],[-.15,38],[-.13,55],[-.10,72],[-.07,90],[-.05,113],[-.03,147],[0,180],[.03,225],[.05,255],[.07,280],[.10,308],[.15,332],[.20,345],[.30,345],[.45,330]],
+  // How far through the action the picture is. Batting, the action runs in real time and release is the moment the
+  // ball leaves. Bowling by hand, the run-up and the landing go by quickly, time slows as the arm comes up so that the
+  // release can be timed, and from 450 ms, the earliest a ball may be let go, the body keeps step with the arm.
+  clock:{
+   flight:elapsed=>elapsed/1000,
+   held(age){const x=clamp((450-age)/450,0,1);return age>=450?(BowlingControl.phase(age)-1)*Bowl.turn:-.0406-.0378*x-.7716*x*x;},
+   released(phase,elapsed){const t=Math.max(0,elapsed)/1000;return(phase-1)*Bowl.turn+.084*t+.916*t*t/(t+.15);}
+  },
+  // Where the figure stands: the ground under the middle of his hips, about the release point. He comes in from a mark
+  // a little wider than the crease and straightens before the leap.
+  path(t,mark=-.45){
+   if(t<this.takeoff)return{s:lerp(mark,this.pelvis[0][1],BatterRig.smooth((t+.85)/.38)),a:this.pelvis[0][3]+this.speed*(t-this.takeoff)};
+   const p=this.at(this.pelvis,t);return{s:p[0],a:p[2]};
+  },
+  root(ball,t){const arm=ball?.arm==='left'?-1:1,x=ball?.releaseX??.43,mark=-arm*Math.sign(x||1)*.45,p=this.path(t,mark);return{x:x-arm*p.s,z:18.4-p.a};},
+  // Distance run, for the captured stride: the front foot pushes off as he leaves the ground.
+  travel(t,arm){return Gait.run.stride*(2.52+(arm<0?.5:0))+this.speed*(t-this.takeoff);}
+ };
+ const fielderPoseV41=FielderRig.pose;
+ FielderRig.pose=function(f,time){
+  if(!(f.motion>=42&&f.bowling&&f.deliver!==undefined))return fielderPoseV41.call(this,f,time);
+  const R=BatterRig,{v,add,sub,mul,unit,mix,ik,smooth}=R,t=f.deliver,arm=f.delivery?.arm==='left'?-1:1,B=arm>0?1:0,rad=Math.PI/180,
+   front=v(0,0,-1),side=v(-1,0,0),ball=f.delivery,here=Bowl.path(t,-arm*Math.sign(ball?.releaseX||1)*.45),
+   plain={id:f.id,x:f.x,z:f.z,heading:{x:0,z:-1}},stride=()=>fielderPoseV41.call(this,{...plain,moving:true,gait:1,travel:Bowl.travel(t,arm),motion:41},time),
+   // The arms begin to come up for the gather a stride before he leaves the ground; the legs keep the stride until he does.
+   running=1-smooth((t+.47)/.11),swinging=1-smooth((t+.58)/.20),resting=smooth((t-.55)/.35),early=t<Bowl.takeoff?[here.s-Bowl.pelvis[0][1],here.a-Bowl.pelvis[0][3]]:[0,0];
+  if(swinging>=1)return stride();
+  if(resting>=1)return fielderPoseV40.call(this,plain,time);
+  // Joints about the release point: x to the bowling-arm side, y up, z towards the batter.
+  const pv=Bowl.at(Bowl.pelvis,t).map((n,i)=>n+(i===0?early[0]:i===2?early[1]:0)),tr=Bowl.at(Bowl.trunk,t),sh=Bowl.at(Bowl.shoulders,t),hp=Bowl.at(Bowl.hips,t)[0],
+   lean=unit(v(-Math.tan(tr[0]*rad),1,Math.tan(tr[1]*rad))),across=v(Math.cos(sh[0]*rad)*Math.cos(sh[1]*rad),Math.sin(sh[1]*rad),-Math.sin(sh[0]*rad)*Math.cos(sh[1]*rad)),
+   girdle=v(Math.cos(hp*rad),0,-Math.sin(hp*rad)),
+   // Batting, the ball leaves from the height the delivery gives, so a spinner, who lets go lower, sinks a little at the crease.
+   base=phase=>fielderPoseV40.call(this,{id:'bowler',x:0,z:0,bowling:true,moving:true,bowlingPhase:phase,delivery:ball},phase*2).wrists[B].y,
+   sink=f.held||f.letGo!==undefined?0:((ball?.releaseH??base(1))-base(1))*(1-smooth(Math.abs(t)/.25)),
+   pelvis0=v(pv[0],pv[1]+sink,pv[2]),chest0=add(pelvis0,mul(lean,.49)),S=add(chest0,mul(across,.20)),L=add(chest0,mul(across,-.20)),
+   // The bowling arm: gathered at the chin, then swung round its shoulder.
+   gather=Bowl.at(Bowl.gather,t),angle=Bowl.at(Bowl.swing,t)[0],over=smooth((angle-180)/90),sa=Math.sin(angle*rad),ca=Math.cos(angle*rad),wide=(12+20*over)*rad,
+   free=t<=-.18?add(S,v(gather[0],gather[1],gather[2])):add(S,mul(v(sa*Math.sin(wide),-ca,-sa*Math.cos(wide)),Bowl.arm)),
+   // The hand's height. While the ball is held, from the moment it may be let go, it is the height the release will
+   // read, to the last digit; otherwise the same curve at the action's own time. It rules from the moment the arm is
+   // level (revision 40's curve begins a little before that) until the ball has gone, and the hand is kept on the line
+   // of the release point for as long.
+   gone=f.held?null:f.letGo??0,height=base(f.held&&f.bowlingPhase>=.855?f.bowlingPhase:1+t/Bowl.turn)+sink,
+   rule=smooth((t+.08)/.02)*(f.held?1:1-smooth((t-gone-.005)/.05)),pin=f.held?smooth((t+.12)/.05):1-smooth(Math.abs(t-gone)/.06);
+  let lift=0,hand=free;
+  if(rule>0){
+   const rise=height-S.y;lift=Math.max(0,rise-Bowl.arm)*rule;
+   // Short of upright the arm is behind him on the way up and in front, across the body, on the way down; if the
+   // hand is still below a straight arm's reach at the top it passes round the outside.
+   const dy=clamp(rise-lift,-Bowl.arm,Bowl.arm),flat=Math.sqrt(Math.max(0,Bowl.arm*Bowl.arm-dy*dy)),
+    bearing=(angle<=180?12+78*smooth((angle-160)/20):90+(102+20*over)*smooth((angle-180)/30))*rad;
+   hand=mix(free,add(S,v(Math.sin(bearing)*flat,lift+dy,-Math.cos(bearing)*flat)),rule);
+  }
+  // The body gives way sideways, never the hand; a planted front foot stays where it is.
+  const shift=-pin*hand.x,move=q=>v(q.x+shift,q.y+lift,q.z),reach=Bowl.at(Bowl.lead,t),feet=Bowl.feet.map(k=>Bowl.at(k,t).map((n,i)=>n+(i===0?early[0]:i===2?early[1]:0))),planted=t>-.15&&t<.16,
+   pelvis1=move(pelvis0),chest1=move(chest0),look=unit(add(mul(lean,.45),v(0,.55,0))),
+   // Into the rig's frame, about the figure's own root: the front side first, the bowling side second, then by arm.
+   to=q=>add(mul(side,arm*(q.x-here.s)),add(v(0,q.y,0),mul(front,q.z-here.a))),pair=a=>arm>0?a:[a[1],a[0]];
+  let pose={pelvis:to(pelvis1),shoulders:to(chest1),head:to(add(chest1,add(mul(look,.225),v(0,0,.035)))),
+   hips:pair([to(add(pelvis1,mul(girdle,-.13))),to(add(pelvis1,mul(girdle,.13)))]),
+   ankles:pair([to(v(feet[1][0]+(planted?0:shift),feet[1][1],feet[1][2])),to(v(feet[0][0]+shift,feet[0][1],feet[0][2]))]),
+   roots:pair([to(move(L)),to(move(S))]),hands:pair([to(add(move(L),v(reach[0],reach[1],reach[2]))),to(v(hand.x+shift,hand.y,hand.z))]),
+   // Which way each knee and elbow bends: knees to the front, elbows down and out.
+   knees:[0,1].map(()=>add(mul(front,.6),v(0,-.3,0))),elbows:[0,1].map(i=>add(mul(side,i?.55:-.55),add(mul(front,.12),v(0,-.45,0))))};
+  // The run-up gives way to the leap, and the follow-through to standing, joint by joint; limbs are then solved to length.
+  // Everything above the hips is carried on the hips, so the trunk keeps its length while the two give way at different times.
+  const blend=(other,legs,above)=>{const two=(a,b,w)=>[mix(a[0],b[0],w),mix(a[1],b[1],w)],bend=(joint,from)=>[0,1].map(i=>mul(sub(joint[i],from[i]),3)),pelvis=mix(pose.pelvis,other.pelvis,legs),on=(a,b)=>add(pelvis,mix(sub(a,pose.pelvis),sub(b,other.pelvis),above));
+   pose={pelvis,hips:two(pose.hips,other.hips,legs),ankles:two(pose.ankles,other.ankles,legs),knees:two(pose.knees,bend(other.knees,other.hips),legs),
+    shoulders:on(pose.shoulders,other.shoulders),head:on(pose.head,other.head),roots:[0,1].map(i=>on(pose.roots[i],other.roots[i])),hands:[0,1].map(i=>on(pose.hands[i],other.wrists[i])),elbows:two(pose.elbows,bend(other.elbows,other.roots),above)};};
+  if(swinging>0)blend(stride(),running,swinging);
+  if(resting>0)blend(fielderPoseV40.call(this,plain,time),resting,resting);
+  // The figure's trunk and feet are drawn turned with his hips and shoulders.
+  const turn=(sh[0]*.6+hp*.4)*rad*(1-swinging)*(1-resting)*arm,facing=add(mul(front,Math.cos(turn)),mul(side,Math.sin(turn))),
+   legs=pose.hips.map((hip,i)=>ik(hip,pose.ankles[i],.45,.43,add(hip,pose.knees[i]))),arms=pose.roots.map((root,i)=>ik(root,pose.hands[i],.31,.28,add(root,pose.elbows[i])));
+  return{front:facing,side:v(facing.z,0,-facing.x),up:v(0,1,0),look:front,pelvis:pose.pelvis,shoulders:pose.shoulders,head:pose.head,hips:pose.hips,knees:legs.map(l=>l.joint),ankles:legs.map(l=>l.end),roots:pose.roots,elbows:arms.map(a=>a.joint),
+   wrists:arms.map((a,i)=>i===B&&f.held&&rule>=1?v(a.end.x,height,a.end.z):a.end),targets:pose.hands,crouch:.035};
+ };
+ return Object.freeze({Bowl,Gait,R43,R41,R40,Story,Reverse,Rain,TestRhythm,Ends,Execution,ReturnControl,BowlingControl,CatchControl,Catching,FlightInfo,Toss,Appearance,Commentary,Broadcast,Economy,BallView,Players,Presentation,Weather,PreDelivery,Restart,Tactics,Contact,Rules,Running,TeamField,LiveBall,Hand,SoundDesign,Crowd,Stadium,Conditions,Bowling,RNG,Delivery,Shot,Strokes,LegacyShot,ShotV3,Ground,Fielding,BallFlight,NormalBall,View,BatterRig,FielderRig,Match,Save,Squad,Innings,Contest,Opposition,Season,CareerSave,Gesture,Rotation,BOWLERS,FIELDS,clamp,lerp});
 })();
 </script>
 <script id="cricket-ui">
@@ -4577,23 +4800,26 @@ Rachin Ravindra|offspin|left|78|91|70|69|70|66|25|57|61`;
  function renderConditionsPanel(id){
   if(!career())return;
   const c=state.contest,m=state.match,clock=Contest.clock(c),place=venue().name+' · '+(isTest()?'Day '+clock.day+' · '+clock.time:'T20 · '+Match.overs(m.balls)+' overs');
-  if(id==='pitchDialog'){
-   const r=Cricket.Conditions.report(m);
-   $('pitchVenue').textContent=place;$('pitchSurface').textContent=r.surface;
-   $('pitchLines').replaceChildren(...r.lines.map(value=>{const li=document.createElement('li');li.textContent=value;return li;}));
-   $('pitchBall').textContent=measureText(r.ball+'. '+r.sky);return;
-  }
+  if(id==='pitchDialog'){$('pitchVenue').textContent=place;pitchInto('pitchSurface','pitchLines','pitchBall');return;}
   $('forecastVenue').textContent=place;
+  $('forecastRows').replaceChildren(...forecastTiles());$('forecastDelay').hidden=!c.rain;
+  $('forecastDelay').textContent=c.rain?'Last delay · '+c.rain.last.minutes+' min. '+rainDetail(c):'';
+ }
+ // R41: the pitch report and the forecast are also read before the toss, so each is written by one function.
+ function pitchInto(surface,lines,ball){
+  const r=Cricket.Conditions.report(state.match);$(surface).textContent=r.surface;
+  $(lines).replaceChildren(...r.lines.map(value=>{const li=document.createElement('li');li.textContent=value;return li;}));
+  $(ball).textContent=measureText(r.ball+'. '+r.sky);return r;
+ }
+ function forecastTiles(){
   const icons={Sunny:'☀',Overcast:'☁',Breezy:'≋',Damp:'☂'};
-  const tiles=Cricket.Rain.forecast(c).map(f=>{
+  return Cricket.Rain.forecast(state.contest).map(f=>{
    const tile=document.createElement('section'),when=document.createElement('b'),icon=document.createElement('span'),
     temp=document.createElement('strong'),name=document.createElement('span'),rain=document.createElement('small'),wind=document.createElement('small');
    tile.className='forecast-period';when.textContent=f.label;icon.className='forecast-icon';icon.setAttribute('aria-hidden','true');icon.textContent=icons[f.name]||'☁';
    temp.textContent=measureText(f.temp+'°C');name.textContent=f.name;rain.textContent='Rain '+f.rain+'%';wind.textContent=measureText(f.wind+' km/h wind');
    tile.append(when,icon,temp,name,rain,wind);return tile;
   });
-  $('forecastRows').replaceChildren(...tiles);$('forecastDelay').hidden=!c.rain;
-  $('forecastDelay').textContent=c.rain?'Last delay · '+c.rain.last.minutes+' min. '+rainDetail(c):'';
  }
  function setupOptions(){const format=document.querySelector('input[name="matchFormat"]:checked').value,s=app.sessions[format],started=s&&(s.league.round>0||s.contest.innings.length>1||s.match.history.length>0||s.phase==='flight');$('testLengthRow').hidden=format!=='TEST';$('testDaysSelect').disabled=!!started;$('testDaysSelect').value=String(s?(s.league?.testDays||5):3);$('teamSelect').replaceChildren();for(const t of Squad.teams(format)){const o=document.createElement('option');o.value=t.id;o.textContent=t.name+(format==='T20'?' · '+t.nation:'');$('teamSelect').append(o);}if(s)$('teamSelect').value=s.league.playerId;$('teamSelect').disabled=!!started;$('startInningsBtn').textContent=started?'Resume '+(format==='TEST'?'Test':'T20')+' season':'Play '+(format==='TEST'?'Test':'T20')+' season';$('setupNote').textContent=started?'Season '+s.league.year+' · '+Math.min(6,s.league.round+1)+' of 6 fixtures. Each format saves separately.':format==='TEST'?'Two innings per side. Match length applies to this season.':'20 overs per side. Bat and bowl every over, or simulate your bowling innings.';}
  function startSeason(){hideCeremony();const format=document.querySelector('input[name="matchFormat"]:checked').value,team=$('teamSelect').value;const testDays=Number($('testDaysSelect').value)===3?3:5;
@@ -4677,9 +4903,25 @@ Rachin Ravindra|offspin|left|78|91|70|69|70|66|25|57|61`;
   for(let i=0;i<=16;i++){const at=Cricket.Fielding.freeBall(play,play.event.time*i/16);points.push({...at,h:at.h+.5});}
   if(play.throw)for(let i=0;i<=8;i++){const at=Cricket.TeamField.ballAt(play,lerp(play.throw.release,play.throw.breakTime,i/8));points.push({...at,h:at.h+.5});}
   const xs=points.map(p=>p.x),zs=points.map(p=>p.z),tx=(Math.min(...xs)+Math.max(...xs))/2,tz=(Math.min(...zs)+Math.max(...zs))/2,ty=Math.max(...points.map(p=>p.h))*.35;
-  let distance=10,target;
-  for(let n=0;n<45;n++){target={x:tx+dx/length*distance,y:ty+distance*.55,z:tz+dz/length*distance,tx,ty,tz};if(points.every(p=>{const q=Cricket.View.project(p.x,p.z,p.h,target,fieldSize.w,fieldSize.h);return q.depth>.6&&q.x>fieldSize.w*.08&&q.x<fieldSize.w*.92&&q.y>fieldSize.h*.14&&q.y<fieldSize.h*.90;}))break;distance*=1.12;}
-  return target;
+  // R41: the lifted camera backs away until the play fits, which on a narrow screen can put it behind the stands. That is
+  // a broadcast position and is kept while it sees the whole play. When a stand would hide part of it, as the Media Centre
+  // at Lord's hid the rope beneath it, the camera stops four metres inside the rope and goes on rising instead: the picture
+  // steepens and nothing stands in front of it.
+  const fit=limit=>{let distance=10,target;for(let n=0;n<45;n++){const back=Math.min(distance,limit);target={x:tx+dx/length*back,y:ty+distance*.55,z:tz+dz/length*back,tx,ty,tz};if(points.every(p=>{const q=Cricket.View.project(p.x,p.z,p.h,target,fieldSize.w,fieldSize.h);return q.depth>.6&&q.x>fieldSize.w*.08&&q.x<fieldSize.w*.92&&q.y>fieldSize.h*.14&&q.y<fieldSize.h*.90;}))break;distance*=1.12;}return target;};
+  const far=fit(Infinity);if(!standsHide(far,points))return far;
+  return fit(Math.max(12,Cricket.Ground.ropeDistance(state.pending||{scoringVersion:23},{x:tx,z:tz},dx/length,dz/length)-4)||12);
+ }
+ // The height of the stands in each direction, read once from the ground's own model, and whether any of them lies between a
+ // camera and something it has to show.
+ const standHeights=new WeakMap();
+ function standHeight(model,x,z){
+  if(!standHeights.has(model)){const h=new Float32Array(48);for(const f of model.faces)for(const p of f.points){const r=Math.hypot(p.x,p.z);if(r>70&&r<97){const i=Math.floor((Math.atan2(p.x,p.z)/(2*Math.PI)+1)*48)%48;h[i]=Math.max(h[i],p.h);}}standHeights.set(model,h);}
+  const h=standHeights.get(model),i=Math.floor((Math.atan2(x,z)/(2*Math.PI)+1)*48)%48;return Math.max(h[i],h[(i+1)%48],h[(i+47)%48]);
+ }
+ function standsHide(view,points){
+  const model=groundModel(activeEnd());
+  // Only what is on the field is tested: a six that lands in the seats is in front of them.
+  return points.some(p=>{if(Math.hypot(p.x,p.z)>70.5)return false;for(let k=0;k<=80;k++){const s=k/80,x=lerp(view.x,p.x,s),z=lerp(view.z,p.z,s),r=Math.hypot(x,z);if(r>70.5&&r<97&&lerp(view.y,p.h??0,s)<standHeight(model,x,z)+1)return true;}return false;});
  }
  let cameraFade=null;
  // R39: the main view is kept for as long as the ball is in it. The ball is sampled until it is fielded, and
@@ -4737,43 +4979,83 @@ Rachin Ravindra|offspin|left|78|91|70|69|70|66|25|57|61`;
   return chase.on;
  }
  const viewTurned=(a,b)=>{const ax=a.tx-a.x,az=a.tz-a.z,bx=b.tx-b.x,bz=b.tz-b.z;return(ax*bx+az*bz)/(Math.hypot(ax,az)*Math.hypot(bx,bz)||1)<.6;};
- function followSubjects(play,time,frame){
-  const end=play.returnChoice?.end??(returnIntent?.result===state.live&&returnIntent?returnIntent.end:null);
-  if(end!=null&&play.throw&&play.running&&time>=(play.returnChoice?.time??0)){
-   // The picture goes in with the throw: from behind the ball, down the line it travels, looking at the stumps it is aimed
-   // at. The ball stays in front of the lens and the stumps grow as it closes on them, with the batter running to that end
-   // in shot. From the thrower's side the fielder at the stumps stands beyond them and hides nothing.
-   const wicket={x:0,z:Rules.wickets[end],h:.72},ball=frame.ball,points=[ball,wicket,{...wicket,h:0},{x:0,z:Rules.crease[end],h:0}];
-   const legs=play.running.legs,leg=legs.findIndex(l=>time<l.end),heading=leg<0?-1:end===1?leg%2:1-leg%2;
-   (frame.runners||[]).forEach((r,i)=>{if(heading<0?Math.abs(r.z-wicket.z)<3.5:i===heading)points.push(r.tip,{x:r.x,z:r.z,h:1.9});});
-   const route=play.returnChoice?.end==null?Cricket.TeamField.route(play,end):play.throw;
-   if(reducedMotion){
-    points.length=0;points.push(wicket,{...wicket,h:0});
-    for(const z of Rules.crease)points.push({x:-1.55,z,h:0},{x:.65,z,h:1.9});
-    points.push(play.event,route.from,{x:(route.from.x+route.error)/2,z:(route.from.z+wicket.z)/2,h:(route.from.h+.68)/2+9.81*route.flight**2/8});
-   }
-   if(reducedMotion)return {mode:'throw'+end,points,target:cameraForSubjects(points,centreOf(points),{x:.87,z:end?.49:-.49},.37,7.5)};
-   const lx=route.from.x-wicket.x,lz=route.from.z-wicket.z,far=Math.hypot(lx,lz)||1;
-   points.push({x:ball.x+lx/far*4,z:ball.z+lz/far*4,h:ball.h});
-   return {mode:'throw'+end,points,target:cameraForSubjects(points,{x:wicket.x,z:wicket.z,h:clamp(.7+.45*(ball.h-.7),.7,3)},{x:lx/far,z:lz/far},.2,5.4)};
+ // R41, the owner's notes of 10 December 2026. The view that follows a ball to the rope is kept for a chase and nothing
+ // else: a fielder close enough behind a ball that reaches the rope, or one who has run to cut off or catch a ball that
+ // would have got there. Every other ball keeps the usual views, a ball past the keeper included. With the player's side
+ // in the field a run-out chance has its own sequence: the picture takes a second to move round behind the fielder, the
+ // end is chosen from there, and the camera then goes in with the throw. Batting, no return is followed.
+ const CHASE_CLOSE=1.6,CHASE_RUN=6,CHASE_LEAD=3.4,chases=new WeakMap();
+ function boundaryChase(play){
+  const e=play?.event;if(!e)return null;if(chases.has(play))return chases.get(play);
+  const ball=state.pending||{scoringVersion:23};let found=null;
+  if(['four','six'].includes(e.type)){if(e.chaser&&e.chaser.arrival-e.time<=CHASE_CLOSE)found={id:e.chaser.id,until:e.time+1};}
+  else if(['pickup','catch'].includes(e.type)&&e.id!=='keeper'&&e.id!=='bowler'){
+   const start=(play.starts||[]).find(f=>f.id===e.id),ran=start?Math.hypot(e.x-start.x,e.z-start.z):0,last=Math.max(e.time,play.stopTime??e.time);let bound=false;
+   for(let i=0;i<=24&&!bound;i++)bound=Cricket.Ground.outside(ball,Cricket.Fielding.freeBall(play,lerp(e.time,last,i/24)));
+   if(bound&&ran>=CHASE_RUN)found={id:e.id,until:e.time+.7};
   }
-  if(!behindKeeper(play)||!chasing(play,frame.ball))return null;
+  chases.set(play,found);return found;
+ }
+ function followSubjects(play,time,frame){
+  const choice=play.returnChoice;
+  if(bowling()&&choice&&play.throw&&play.running){
+   const end=choice.end;
+   if(end!==undefined&&time>=choice.time){
+    // The picture goes in with the throw: from behind the ball, down the line it travels, looking at the stumps it is aimed
+    // at. The ball stays in front of the lens and the stumps grow as it closes on them, with the batter running to that end
+    // in shot. From the thrower's side the fielder at the stumps stands beyond them and hides nothing.
+    const wicket={x:0,z:Rules.wickets[end],h:.72},ball=frame.ball,points=[ball,wicket,{...wicket,h:0},{x:0,z:Rules.crease[end],h:0}];
+    const legs=play.running.legs,leg=legs.findIndex(l=>time<l.end),heading=leg<0?-1:end===1?leg%2:1-leg%2;
+    (frame.runners||[]).forEach((r,i)=>{if(heading<0?Math.abs(r.z-wicket.z)<3.5:i===heading)points.push(r.tip,{x:r.x,z:r.z,h:1.9});});
+    const route=play.throw;
+    if(reducedMotion){
+     points.length=0;points.push(wicket,{...wicket,h:0});
+     for(const z of Rules.crease)points.push({x:-1.55,z,h:0},{x:.65,z,h:1.9});
+     points.push(play.event,route.from,{x:(route.from.x+route.error)/2,z:(route.from.z+wicket.z)/2,h:(route.from.h+.68)/2+9.81*route.flight**2/8});
+    }
+    if(reducedMotion)return {mode:'throw'+end,points,target:cameraForSubjects(points,centreOf(points),{x:.87,z:end?.49:-.49},.37,7.5)};
+    const lx=route.from.x-wicket.x,lz=route.from.z-wicket.z,far=Math.hypot(lx,lz)||1;
+    points.push({x:ball.x+lx/far*4,z:ball.z+lz/far*4,h:ball.h});
+    return {mode:'throw'+end,points,target:cameraForSubjects(points,{x:wicket.x,z:wicket.z,h:clamp(.7+.45*(ball.h-.7),.7,3)},{x:lx/far,z:lz/far},.2,5.4)};
+   }
+   if(end===undefined&&(returnChanceAhead()||returnChoiceWaiting())){
+    // The fielder's view: from beyond him, on the line from the middle of the pitch, high enough to see both wickets over
+    // his shoulder and far enough apart to tap. The choice is made from here.
+    const e=play.event,mid=(Rules.wickets[0]+Rules.wickets[1])/2,dx=e.x,dz=e.z-mid,far=Math.hypot(dx,dz)||1,fielder=frame.fielders.find(f=>f.id===e.id),
+     points=[{x:e.x,z:e.z,h:0},{x:e.x,z:e.z,h:1.9},frame.ball];
+    if(fielder)points.push({x:fielder.x,z:fielder.z,h:1.9});
+    for(const z of Rules.wickets)points.push({x:0,z,h:.72},{x:0,z,h:0});
+    for(const z of Rules.crease)points.push({x:-1.55,z,h:0},{x:.65,z,h:1.9});
+    (frame.runners||[]).forEach(r=>points.push({x:r.x,z:r.z,h:1.9}));
+    const focus=centreOf(points);focus.h=Math.max(.55,focus.h*.5);
+    return {mode:'gather',points,target:cameraForSubjects(points,focus,{x:dx/far,z:dz/far},reducedMotion?.37:.34,9)};
+   }
+  }
+  const chased=boundaryChase(play);
+  if(!chased||time>chased.until||reducedMotion&&!behindKeeper(play)||!(chasing(play,frame.ball)||time>=Math.max(.8,play.event.time-CHASE_LEAD)))return null;
   const keeper=play.keeper,e=play.event,endTime=e.time,t=Math.min(time,endTime),points=[];
   if(reducedMotion){for(let i=0;i<=16;i++)points.push(Cricket.Fielding.freeBall(play,endTime*i/16));points.push({x:keeper.x,z:keeper.z,h:2});}
   else{
-   for(const delta of [-.15,0,.38])points.push(Cricket.Fielding.ballAt(play,clamp(t+delta,0,endTime)));
-   const ball=frame.ball,gap=f=>Math.hypot(f.x-ball.x,f.z-ball.z),chaser=frame.fielders.find(f=>f.id===e.id&&gap(f)<18)||frame.fielders.filter(f=>gap(f)<11).sort((a,b)=>gap(a)-gap(b))[0];
-   if(chaser)points.push({...chaser,h:1.9});
-   if(endTime-t<1.2)points.push({x:e.x,z:e.z,h:0});
-  }
-  // If a fielder gathers the ball and sends it back, follow the return as well.
-  if(play.throw){
-   if(reducedMotion){for(let i=0;i<=8;i++)points.push(Cricket.TeamField.ballAt(play,lerp(play.throw.release,play.throw.breakTime,i/8)));}
-   else if(time>endTime)points.push(frame.ball,{...play.throw.target,h:.72});
+   // Everything the picture has to hold comes into it gradually. A fielder, or the place where the chase ends, used to be
+   // added to the frame in one step, and the lens followed every hop of a bouncing ball: that was the judder. Each is now
+   // a point that slides out from the ball as it starts to matter, and a hop of less than 1.2 m is not followed at all.
+   const smooth=Cricket.BatterRig.smooth,low=p=>({...p,h:Math.max(0,(p.h||0)-1.2)}),ball=low(Cricket.Fielding.ballAt(play,t)),
+    toward=(p,k)=>({x:lerp(ball.x,p.x,k),z:lerp(ball.z,p.z,k),h:lerp(ball.h,p.h,k)});
+   for(const delta of [-.15,0,.38])points.push(low(Cricket.Fielding.ballAt(play,clamp(t+delta,0,endTime))));
+   const chaser=frame.fielders.find(f=>f.id===chased.id);
+   if(chaser)points.push(toward({x:chaser.x,z:chaser.z,h:1.9},smooth((26-Math.hypot(chaser.x-ball.x,chaser.z-ball.z))/10)));
+   points.push(toward({x:e.x,z:e.z,h:0},smooth((2-(endTime-t))/1)));
   }
   // The aim sits above the ball, so the ball runs through the lower half of the picture with the rope and the stand ahead of it.
   const focus=centreOf(points);focus.h=Math.max(.55,focus.h)+(reducedMotion?0:1.9);
-  return {mode:'keeper',points,target:cameraForSubjects(points,focus,{x:e.x>=0?-.77:.77,z:.64},reducedMotion?.37:.24,reducedMotion?10.6:11.5)};
+  return {mode:'keeper',points,target:cameraForSubjects(points,focus,behindKeeper(play)?{x:e.x>=0?-.77:.77,z:.64}:chaseSide(e),reducedMotion?.37:.24,reducedMotion?10.6:11.5)};
+ }
+ // In front of the wicket the lens sits on the pitch side of the ball, 35 degrees off the line to the middle of the pitch,
+ // on whichever side is nearer the main view, so the ball is followed outwards without the picture turning round.
+ function chaseSide(e){
+  const main=battingCamera(),ux=-e.x,uz=(Rules.wickets[0]+Rules.wickets[1])/2-e.z,L=Math.hypot(ux,uz)||1,co=Math.cos(.61),si=Math.sin(.61),
+   sides=[-1,1].map(k=>({x:(ux*co-k*uz*si)/L,z:(k*ux*si+uz*co)/L})),near=p=>p.x*(main.x-e.x)+p.z*(main.z-e.z);
+  return near(sides[0])>=near(sides[1])?sides[0]:sides[1];
  }
  function filmCamera(f){
   const key=fieldSize.w+'x'+fieldSize.h;
@@ -4806,15 +5088,16 @@ Rachin Ravindra|offspin|left|78|91|70|69|70|66|25|57|61`;
  function trackedCamera(mode,target,points){
   const key='focus:'+mode+':'+fieldSize.w+':'+fieldSize.h,enter=!cameraTween||cameraTween.key!==key||cameraTween.ball!==state.pending;
   if(enter){
-   const film=mode.startsWith('film'),cut=film||reducedMotion||!cameraContains(camera,points)||viewTurned(camera,target);
+   // R41: the move round to the fielder is always a move, a second long, however far the view turns.
+   const film=mode.startsWith('film'),gather=mode==='gather',cut=film||reducedMotion||!gather&&(!cameraContains(camera,points)||viewTurned(camera,target));
    cameraFade=null;
    if(cut&&cameraTween){const canvas=document.createElement('canvas');canvas.width=field.width;canvas.height=field.height;canvas.getContext('2d').drawImage(field,0,0);cameraFade={canvas,start:visualClock,duration:film?300:240};}
-   cameraTween={key,role:bowling()?'bowl':'bat',side:bowling()?bowlingCamera().x:'',end:activeEnd(),ball:state.pending,from:{...camera},to:target,start:visualClock,duration:cut?0:mode==='keeper'?260:320};
+   cameraTween={key,role:bowling()?'bowl':'bat',side:bowling()?bowlingCamera().x:'',end:activeEnd(),ball:state.pending,from:{...camera},to:target,start:visualClock,duration:cut?0:gather?1000:mode==='keeper'?(Math.hypot(target.x-camera.x,target.y-camera.y,target.z-camera.z)>15?650:260):320,gather};
   }
   cameraTween.tracking=Object.keys(target).some(k=>Math.abs(target[k]-camera[k])>.00001);
   cameraTween.to=target;
   const age=visualClock-cameraTween.start,view=cameraTween.duration>age?Cricket.Presentation.blend(cameraTween.from,target,age,cameraTween.duration):target;
-  if(!cameraContains(view,points)){cameraTween.duration=0;return target;}
+  if(!cameraTween.gather&&!cameraContains(view,points)){cameraTween.duration=0;return target;}
   return view;
  }
  function drawFilmEvidence(f,time){
@@ -4839,7 +5122,7 @@ Rachin Ravindra|offspin|left|78|91|70|69|70|66|25|57|61`;
    if(tracking)return trackedCamera(tracking.mode,tracking.target,tracking.points);
   }
   // With motion reduced the move to the field view is a cut, so the cut waits until the stroke has been seen.
-  const active=!!replay&&playback()<replayEnd(),shown=(state.resultAge||0)-(state.ballBridge?.startAt||0)*1000,following=active&&!behindKeeper(play)&&cameraLifts(play)&&(!reducedMotion||shown>=STROKE_HOLD),
+  const active=!!replay&&playback()<replayEnd(),shown=(state.resultAge||0)-(state.ballBridge?.startAt||0)*1000,following=active&&cameraLifts(play)&&(!reducedMotion||shown>=STROKE_HOLD),
    hand=following?(state.pending?.battingHand||'right'):Hand.of(state.match.batters[state.match.striker]),role=bowling()?'bowl':'bat',side=role==='bowl'?bowlingCamera().x:'',end=activeEnd(),key=(following?'field':role)+':'+hand+':'+side+':'+end+':'+viewSetting+':'+fieldSize.w+':'+fieldSize.h;
   if(!cameraTween||cameraTween.key!==key||following&&cameraTween.ball!==state.pending){
    const target=following?fieldCamera(play):battingCamera(),turned=!!cameraTween&&cameraTween.end!==end,moved=turned||!cameraTween||Object.keys(target).some(k=>Math.abs(target[k]-camera[k])>1e-4),
@@ -4934,7 +5217,7 @@ Rachin Ravindra|offspin|left|78|91|70|69|70|66|25|57|61`;
  const layoutObserver=new ResizeObserver(resize);layoutObserver.observe($('game'));layoutObserver.observe(field.parentElement);layoutObserver.observe(pad);window.addEventListener('resize',resize);
 
  function wickets(z,broken=false){if(Renderer?.active){Renderer.wickets(z,broken);return;}const p=project(0,z),u=p.unit;ctx.save();ctx.lineCap='round';for(let i=-1;i<=1;i++){const a=project(i*.0762,z,0),b=project(i*.0762+(broken?i*.2:0),z,.711);line(ctx,{x:a.x+2,y:a.y},{x:b.x+2,y:b.y},'#544c36a0',Math.max(1,u*.024));line(ctx,a,b,'#eae4c7',Math.max(1,u*.038));line(ctx,{x:a.x-.7,y:a.y},{x:b.x-.7,y:b.y},'#fff9db',Math.max(.5,u*.012));}if(!broken)line(ctx,project(-.1143,z,.735),project(.1143,z,.735),'#efdfb1',Math.max(1,u*.032));else for(let i=0;i<2;i++){const a=project(-.34+i*.6,z+.13,.12);line(ctx,a,{x:a.x+u*.15,y:a.y-5},'#f2e9c9',2);}ctx.restore();}
- function player(x,z,{bat=false,bowler=false,run=0,ball=null}={}){drawFielder({id:bat?'non-striker':'bowler',x,z,batting:bat,bowling:bowler,bowlingPhase:ball?.manualBowling?(state.bowlingAction?.released?ball.manualBowling.phase+clamp(state.elapsed/550,0,.28):Cricket.BowlingControl.phase(state.bowlingAction?.age||0)):run,delivery:ball,moving:bowler&&state.phase==='flight'&&state.elapsed<0},ball?.manualBowling?Cricket.BowlingControl.phase(state.bowlingAction?.age||0)*2:run*2);}
+ function player(x,z,{bat=false,bowler=false,run=0,ball=null,deliver,held,letGo}={}){drawFielder({...(deliver===undefined?{}:{deliver,held,letGo}),id:bat?'non-striker':'bowler',x,z,batting:bat,bowling:bowler,bowlingPhase:ball?.manualBowling?(state.bowlingAction?.released?ball.manualBowling.phase+clamp(state.elapsed/550,0,.28):Cricket.BowlingControl.phase(state.bowlingAction?.age||0)):run,delivery:ball,moving:bowler&&state.phase==='flight'&&state.elapsed<0},ball?.manualBowling?Cricket.BowlingControl.phase(state.bowlingAction?.age||0)*2:run*2);}
  // Shared lit volumes keep every player consistent as the camera moves.
  // Reuse unit geometry. Previously each corner of every sphere face repeated
  // the same trigonometry, including joints only a few pixels across.
@@ -4980,12 +5263,14 @@ Rachin Ravindra|offspin|left|78|91|70|69|70|66|25|57|61`;
  const shoulderProfile=[[-.043,.208,.122],[-.009,.220,.110],[.030,.160,.088],[.061,.069,.060,.009]];
  function figureWidth(id){const word=String(id||'');let n=0;for(let i=0;i<word.length;i++)n=(n*31+word.charCodeAt(i))>>>0;return .95+(n%12)/100;}
  function drawBatter(rootX,rootZ,{aim,ball,t=-1,age=null,avoid=0,salute=0,visualBall=null,ballTime=0,miss=null,footLead=0}={}){
-  const R=Cricket.BatterRig,{v,add,sub,mul,dot,cross,length,unit,mix}=R;
+  const R=Cricket.BatterRig,{v,add,sub,mul,dot,cross,length,unit,mix}=R,
+   // R43: before the first ball of an innings there is no delivery to read a version from. In a match he waits as the next ball will draw him.
+   rig=career()&&ball&&!Number.isFinite(ball.duration)?Cricket.R43.scoringVersion:ball?.scoringVersion||8;
   // R40: a batter who is waiting taps his bat, and picks it up as the bowler reaches the crease.
   if(age===null&&t<0&&!aim&&!avoid&&!salute&&!reducedMotion&&ball?.scoringVersion>=40){const lift=state.phase==='flight'?R.smooth((state.elapsed+320)/320):0,tap=Math.max(0,Math.sin(visualClock/1000*Math.PI*1.3))**3;age=lerp(-900+72*tap,Math.min(-240,-(ball.duration||500)),lift);}
   const contact=ball&&Number.isFinite(ball.duration)&&state.motionVersion>=29&&!avoid&&!salute&&(!resultPhase()||lastResult()?.contact)?BallView.contactTarget(ball,state.shot,state.elapsed):null;
-  let pose=R.pose({hand:ball?.battingHand||'right',angle:aim?.angle||0,mode:aim?.mode||'defend',archetype:ball?.archetype||activeType().id,height:ball?.contactH||.32,line:contact?.x??(Number.isFinite(ball?.duration)?Delivery.at(ball,1).x:.05),contactZ:contact?.z??null,contactHeight:contact?.h??null,lengthName:ball?.lengthName||'full',duration:ball?.duration||1500,ballT:t,age,aiming:!!aim,avoid,scoringVersion:ball?.scoringVersion||8,effort:aim?.effort??(gesture&&!bowling()?Gesture.effort(gesture):.75),miss:age===null||salute?null:miss,footLead:age===null||salute?0:footLead});
-  if(salute)pose=R.salute(pose,salute,ball?.battingHand);
+  let pose=R.pose({hand:ball?.battingHand||'right',angle:aim?.angle||0,mode:aim?.mode||'defend',archetype:ball?.archetype||activeType().id,height:ball?.contactH||.32,line:contact?.x??(Number.isFinite(ball?.duration)?Delivery.at(ball,1).x:.05),contactZ:contact?.z??null,contactHeight:contact?.h??null,lengthName:ball?.lengthName||'full',duration:ball?.duration||1500,ballT:t,age,aiming:!!aim,avoid,scoringVersion:rig,effort:aim?.effort??(gesture&&!bowling()?Gesture.effort(gesture):.75),miss:age===null||salute?null:miss,footLead:age===null||salute?0:footLead});
+  if(salute)pose=R.salute(pose,salute,ball?.battingHand,rig>=43);
   const identity=Players.batter(state.match,(resultPhase()?lastResult()?.batter:undefined)??state.match.striker)?.id,shape=figureWidth(identity),kit=teamKit(state.match.side),shirt=kit.shirt,trousers=kit.trousers,skin=Cricket.Appearance.skin(identity),padColour='#f0efdf',side=pose.side,front=pose.front;
   if(Renderer?.active){Renderer.batter(rootX,rootZ,pose,{shirt,trousers,skin,hand:Hand.sign(ball)},visualBall,ballTime);return;}
   const scale=project(rootX,rootZ).unit,{faces,screen,face,stripe,tube,ellipsoid,box,shadow,paint,contour}=makeMesh(rootX,rootZ,scale>55?2:scale>25?1:0),up=v(0,1,0);
@@ -5121,7 +5406,8 @@ Rachin Ravindra|offspin|left|78|91|70|69|70|66|25|57|61`;
   }
   items.sort((a,b)=>b.depth-a.depth);
   for(const item of items){if(item.pts){poly(c,item.pts,item.colour,item.colour,.3);continue;}const {p,person}=item,size=clamp(p.unit*.18,.35,5);ellipse(c,p.x,p.y+size*.42,size*.54,size*.85,person.shirt);circle(c,p.x,p.y-size*.55,size*.36,person.skin);if(ceremony){const raised=ceremony.outcome!=='draw',wave=reducedMotion?0:Math.sin(ceremony.age/280+person.point.x)*size*.25;for(const sign of [-1,1])line(c,{x:p.x+sign*size*.35,y:p.y+size*.15},{x:p.x+sign*size*.8,y:p.y-(raised?size*.75+wave:0)},person.skin,Math.max(.35,size*.22));}}
-  for(const z of [-69,69]){worldPoly(c,[groundPoint(-3.8,z,.1),groundPoint(3.8,z,.1),groundPoint(3.8,z,3.9),groundPoint(-3.8,z,3.9)],isTest()?'#e9e7d9':'#273638','#acb1a5',.75);for(let i=-3;i<=3;i++)worldLine(c,groundPoint(i,z,0),groundPoint(i,z,3.8),isTest()?'#aeb6a658':'#48534b88',.5);}
+  // R41: the sightscreens stand beyond the rope, in front of the boundary boards. They stood a metre inside it.
+  for(const z of [-1,1].map(end=>end*Math.max(69,Cricket.Ground.axes(state.pending||{scoringVersion:23}).z+2.6))){worldPoly(c,[groundPoint(-3.8,z,.1),groundPoint(3.8,z,.1),groundPoint(3.8,z,3.9),groundPoint(-3.8,z,3.9)],isTest()?'#e9e7d9':'#273638','#acb1a5',.75);for(let i=-3;i<=3;i++)worldLine(c,groundPoint(i,z,0),groundPoint(i,z,3.8),isTest()?'#aeb6a658':'#48534b88',.5);}
  }
  function replayGround(){terrain(ctx);}
  function fielderIdentity(f){
@@ -5131,11 +5417,13 @@ Rachin Ravindra|offspin|left|78|91|70|69|70|66|25|57|61`;
   else {const keys=team.xi.map((p,i)=>Players.identity(m.format,team.id,i,p.playerId)),keeper=Math.max(0,keys.findIndex(k=>Cricket.Appearance.keepers.has(k)));if(f.id==='keeper')index=keeper;else {const slots=keys.map((_,i)=>i).filter(i=>i!==keeper&&i!==activeOwner().player),slot=Number.isInteger(f.id)?f.id:Number(String(f.id).replace('fielder-',''));index=slots[slot]??slots[0];}}
   return Players.identity(m.format,team.id,index,team.xi[index]?.playerId);
  }
+ // The ground a batter covers in one run: from a bat's length inside one crease to 0.6 m short of the other.
+ const RUN_LENGTH=Rules.crease[1]-Rules.crease[0]-.35;
  const fielderSprites=new Map();
  function drawFielder(f,time,visualBall=null){
   const centre=project(f.x,f.z),scale=centre.unit;if(centre.depth<.6||centre.x< -100||centre.x>fieldSize.w+100||centre.y< -120||centre.y>fieldSize.h+120)return;
   const stable=!cameraTween?.tracking&&!ceremony&&!visualBall&&!f.moving&&!f.bowling&&!f.signal&&!f.ceremony&&!f.hands&&!(f.gait>0)&&(!cameraTween||Object.keys(camera).every(k=>Math.abs(camera[k]-cameraTween.to[k])<.00001)),identity=f.playerId||fielderIdentity(f),sideIndex=f.teamSide??(f.batting?state.match.side:1-state.match.side),kit=teamKit(sideIndex),key=stable?JSON.stringify([camera,fieldSize,renderScale(),app.wallet.kit,identity,kit,f]):null,cached=key&&fielderSprites.get(f.id),sprite=cached?.key===key?cached:null;
-  const R=Cricket.BatterRig,{v,add,sub,mul,unit,mix,cross}=R,pose=sprite?.pose||Cricket.FielderRig.pose(f,time),{front,side,up}=pose,detail=scale>28?1:0,{faces,face,tube,ellipsoid,stripe,box,shadow,paint,contour}=makeMesh(f.x,f.z,detail),shirt=f.umpire?'#ded8c9':kit.shirt,trousers=f.umpire?'#2b3031':kit.trousers,skin=Cricket.Appearance.skin(identity),shape=figureWidth(identity);
+  const R=Cricket.BatterRig,{v,add,sub,mul,unit,mix,cross}=R,pose=sprite?.pose||Cricket.FielderRig.pose({...f,motion:42},time),{front,side,up}=pose,detail=scale>28?1:0,{faces,face,tube,ellipsoid,stripe,box,shadow,paint,contour}=makeMesh(f.x,f.z,detail),shirt=f.umpire?'#ded8c9':kit.shirt,trousers=f.umpire?'#2b3031':kit.trousers,skin=Cricket.Appearance.skin(identity),shape=figureWidth(identity);
   if(Renderer?.active){Renderer.fielder(f,pose,{shirt,trousers,skin,holding:!!f.bowling&&manualWaiting()},visualBall,time);return;}
   shadow([pose.ankles[0],pose.knees[0],pose.pelvis,pose.knees[1],pose.ankles[1]],.066);shadow([pose.pelvis,pose.shoulders,pose.head],.12);shadow([pose.wrists[0],pose.elbows[0],pose.shoulders,pose.elbows[1],pose.wrists[1]],.038);
   for(const ankle of pose.ankles)groundOval(ctx,f.x+ankle.x,f.z+ankle.z,.12,.17,'#17312333');
@@ -5153,6 +5441,8 @@ Rachin Ravindra|offspin|left|78|91|70|69|70|66|25|57|61`;
    const root=pose.roots[i],elbow=pose.elbows[i],hand=pose.wrists[i];ellipsoid(root,.071,.080,.065,shirt);tube(root,elbow,.048,.035,skin);tube(root,mix(root,elbow,.55),.063,.048,shirt);ellipsoid(elbow,.037,.041,.036,skin);const forearm=mix(elbow,hand,.34);tube(elbow,forearm,.037,.041,skin);tube(forearm,hand,.041,.026,skin);ellipsoid(hand,f.id==='keeper'?.064:.039,f.id==='keeper'?.052:.034,.033,f.id==='keeper'||f.batting?'#e2e8d8':skin,side,front);
    if(detail)stripe(add(hand,mul(side,-.025)),add(hand,mul(side,.025)),f.id==='keeper'?'#89a79e':'#ab8061',.003);
   }
+  // R42: a bowler side-on at the crease still looks down the pitch, so the head may face another way than the trunk.
+  {const front=pose.look||pose.front,side=pose.look?v(pose.look.z,0,-pose.look.x):pose.side;
   const neck=add(pose.head,v(0,-.115,0));tube(pose.shoulders,neck,.046,.040,skin);contour(pose.head,side,front,headProfile,skin,shape);ellipsoid(add(pose.head,add(mul(front,.088),v(0,-.005,0))),.018,.023,.023,skin,side,front);
   const cap=add(pose.head,v(0,.042,0));
   if(f.umpire){
@@ -5164,17 +5454,27 @@ Rachin Ravindra|offspin|left|78|91|70|69|70|66|25|57|61`;
    ellipsoid(add(cap,add(mul(front,.089),v(0,-.012,0))),.084,.010,.069,'#345968',side,front);
   }
   if(detail)for(const sign of [-1,1])ellipsoid(add(pose.head,add(mul(side,sign*.082*shape),v(0,-.012,0))),.018,.027,.014,skin,side,front);
-  if(detail)for(const sign of [-1,1]){const eye=add(pose.head,add(mul(front,.09),add(mul(side,sign*.032),v(0,.010,0))));stripe(add(eye,mul(side,-.012)),add(eye,mul(side,.012)),'#554636',.004);}
+  if(detail)for(const sign of [-1,1]){const eye=add(pose.head,add(mul(front,.09),add(mul(side,sign*.032),v(0,.010,0))));stripe(add(eye,mul(side,-.012)),add(eye,mul(side,.012)),'#554636',.004);}}
   if(f.bowling&&manualWaiting()){const hand=pose.wrists[f.delivery?.arm==='left'?0:1];ellipsoid(hand,.036,.036,.036,isTest()?'#a53b39':'#f5f0df');}
   if(f.batting){const grip=pose.wrists[1],grounded=f.moving&&f.progress>.86||f.grounding,target=grounded?v(f.tip.x-f.x,.025,f.tip.z-f.z):add(grip,add(mul(front,.21),v(0,-.80,0))),toe=add(grip,mul(unit(sub(target,grip)),.83));tube(grip,mix(grip,toe,.28),.013,.013,'#6b8b7d');box(mix(grip,toe,.64),side,unit(sub(grip,toe)),front,.048,.285,.020,'#dbc08e');ellipsoid(add(pose.head,v(0,.015,0)),.103,.128,.106,'#244655',side,front,(t)=>t<1.6);for(const y of [-.02,-.06])stripe(add(pose.head,add(mul(front,.115),add(mul(side,-.078),v(0,y,0)))),add(pose.head,add(mul(front,.115),add(mul(side,.078),v(0,y,0)))),'#b5c4c5',.005);}
   if(stable&&faces.length){const points=faces.flatMap(p=>p.points),x=Math.floor(Math.min(...points.map(p=>p.x)))-3,y=Math.floor(Math.min(...points.map(p=>p.y)))-3,w=Math.ceil(Math.max(...points.map(p=>p.x)))-x+3,h=Math.ceil(Math.max(...points.map(p=>p.y)))-y+3,dpr=renderScale(),canvas=document.createElement('canvas');canvas.width=Math.ceil(w*dpr);canvas.height=Math.ceil(h*dpr);const target=canvas.getContext('2d');target.setTransform(dpr,0,0,dpr,-x*dpr,-y*dpr);paint(null,0,target);fielderSprites.set(f.id,{key,pose,canvas,x,y,w,h});ctx.drawImage(canvas,x,y,w,h);}else paint(visualBall,time);
  }
  function playback(res=lastResult()){return res?.play?Cricket.Fielding.playback(res.play,state.resultAge||0):0;}
  function bowlerWorld(){if(bowling()&&state.phase==='ready')return{x:runSide()*1.5,z:24};if(state.bowlingAction&&state.phase==='flight'){const a=state.bowlingAction,b=state.pending;if(a.released&&b.manualBowling.root)return{x:b.manualBowling.root.x,z:b.manualBowling.root.z-clamp(state.elapsed/600,0,1)};const k=Cricket.BatterRig.smooth(a.age/450),side=b.arm==='left'?-1:1,pose=Cricket.FielderRig.pose({id:'bowler',x:0,z:0,bowling:true,moving:true,bowlingPhase:Cricket.BowlingControl.phase(a.age),delivery:b},Cricket.BowlingControl.phase(a.age)*2),hand=pose.wrists[side<0?0:1];return{x:lerp(runSide()*1.5,b.releaseX-hand.x,k),z:lerp(24,18.4-hand.z,k)};}return Cricket.Presentation.bowlerPosition(state.pending,state.phase,state.elapsed);}
+ // R42: where the bowler is drawn and how far through his action he is, in seconds from release. The release itself still reads
+ // bowlerWorld() and the pose revision 40 drew. Waiting at his mark he stands as he did; once the ball is dead he stands at ease.
+ function bowlerFigure(){
+  const b=state.pending,a=state.bowlingAction,B=Cricket.Bowl;
+  if(state.phase!=='flight'||!b)return bowling()&&state.phase==='ready'?bowlerWorld():{...bowlerWorld(),deliver:9};
+  if(!b.manualBowling){const deliver=B.clock.flight(state.elapsed);return{...B.root(b,deliver),deliver};}
+  if(!a||!a.released&&!a.running)return bowlerWorld();
+  const deliver=a.released?B.clock.released(b.manualBowling.phase,state.elapsed):B.clock.held(a.age);
+  return{...B.root(b,deliver),deliver,held:!a.released,letGo:a.released?(b.manualBowling.phase-1)*B.turn:undefined};
+ }
  // R39: the radar is drawn the way the main picture looks. Batting, the bowler is at the top; in the field he is at the bottom.
  function drawMap(frame,res){const ctx=rc,r=31,x=40,y=40,flip=bowling()?-1:1,rope=Cricket.Ground.axes(state.pending||{scoringVersion:23}),scale=Math.max(rope.x,rope.z);ctx.clearRect(0,0,80,80);ctx.save();circle(ctx,x,y,r+8,'#122c31ed');ctx.strokeStyle='#b8c6a99c';ctx.lineWidth=1;ctx.beginPath();ctx.ellipse(x,y,r*rope.x/scale,r*rope.z/scale,0,0,Math.PI*2);ctx.stroke();ctx.setLineDash([2,3]);ctx.beginPath();ctx.arc(x,y,r*.5,0,Math.PI*2);ctx.stroke();ctx.setLineDash([]);line(ctx,{x,y:y-10*flip},{x,y:y+flip},'#ddd0a5',2.4);
   for(const f of frame.fielders){circle(ctx,x+flip*f.x/scale*r,y-flip*f.z/scale*r,f.id===frame.event?.id?3:2.3,f.id===frame.event?.id?'#e4f6bb':f.id==='keeper'?'#b6d4e6':'#edaa83');}
-  if(!frame.fielders.some(f=>f.id==='bowler')){const b=bowlerWorld();circle(ctx,x+flip*b.x/scale*r,y-flip*b.z/scale*r,2,'#a8cce0');}
+  if(!frame.fielders.some(f=>f.id==='bowler')){const b=bowlerFigure();circle(ctx,x+flip*b.x/scale*r,y-flip*b.z/scale*r,2,'#a8cce0');}
   const aim=bowling()?null:gesture||aimPreview;if(aim&&!resultPhase()){const a=aim.angle*Math.PI/180;line(ctx,{x,y},{x:x+Math.sin(a)*r,y:y-Math.cos(a)*r},'#e1fba4',1.8);}
   if(frame.ball){circle(ctx,x+flip*frame.ball.x/scale*r,y-flip*frame.ball.z/scale*r,2.5,'#fffce6');}circle(ctx,x,y,2,'#d8f0bc');ctx.restore();
  }
@@ -5187,10 +5487,15 @@ Rachin Ravindra|offspin|left|78|91|70|69|70|66|25|57|61`;
   const ready=flight&&!state.fieldBrief&&!reducedMotion?Cricket.BatterRig.smooth((state.elapsed+720)/520):0;
   const actors=frame.fielders.map(f=>({depth:project(f.x,f.z).depth,draw:()=>drawFielder(ready&&f.id!=='keeper'&&f.id!=='bowler'&&!f.umpire&&!f.moving?{...f,ready}:f,seconds,nearFielder===f.id?visualBall:null)}));
   const runners=frame.runners||[],runningNow=runners.length&&res.play.running.legs.length&&seconds>=res.play.running.legs[0].start;
-  const nonStrikerX=-runSide()*1.6;if(!runningNow)actors.push({depth:project(nonStrikerX,18.4).depth,draw:()=>player(nonStrikerX,18.4,{bat:true})});else for(const runner of runners)actors.push({depth:project(runner.x,runner.z).depth,draw:()=>salute&&runner.runner===0?drawBatter(runner.x,runner.z,{ball,t:-1,age:1500,salute}):drawFielder(runner,seconds)});
+  const nonStrikerX=-runSide()*1.6;if(!runningNow)actors.push({depth:project(nonStrikerX,18.4).depth,draw:()=>player(nonStrikerX,18.4,{bat:true})});else{
+   // R41: a batter's stride is tied to the ground he has covered, so he cannot run on the spot. Once the ball is dead his
+   // place is held, and he pulls up over the next half second where he used to go on running, as he did through a review.
+   const dead=seconds-(res.decisionTime??Infinity),stride=r=>({...r,travel:(r.completed+r.progress)*RUN_LENGTH,gait:r.moving?1-Cricket.BatterRig.smooth(dead/.5):0});
+   for(const runner of runners)actors.push({depth:project(runner.x,runner.z).depth,draw:()=>salute&&runner.runner===0?drawBatter(runner.x,runner.z,{ball,t:-1,age:1500,salute}):drawFielder(stride(runner),seconds)});
+  }
   for(const [end,z]of Rules.wickets.entries())actors.push({depth:project(0,z).depth,draw:()=>wickets(z,isResult&&(res?.dismissalKind==='runOut'||film?.segments[film.segment].kind==='crease'?seconds>=res.play.throw.breakTime&&res.play.throw.end===end:end===0&&(res?.title==='Bowled'&&seconds>=res.play.event.time||res?.stumpsHitTime!==undefined&&seconds>=res.stumpsHitTime)))});
   const umpire={id:'umpire',x:0,z:21.8,umpire:true,signal:!film&&isResult&&seconds>=(res?.decisionTime??Infinity)-.35&&['lbw','runOut'].includes(res?.dismissalKind)?'out':!reducedMotion&&['four','six'].includes(celebration?.kind)?celebration.kind:null,signalAge:(celebration?.time||0)/1000,signalBlend:celebration?.alpha||0};actors.push({depth:project(umpire.x,umpire.z).depth,draw:()=>drawFielder(umpire,seconds)});
-  if(!frame.fielders.some(f=>f.id==='bowler'))actors.push({depth:project(bowlerWorld().x,bowlerWorld().z).depth,draw:()=>player(bowlerWorld().x,bowlerWorld().z,{bowler:true,run:flight&&state.elapsed<0?run:flight?1-run*.16:.22,ball})});
+  if(!frame.fielders.some(f=>f.id==='bowler')){const b=bowlerFigure();actors.push({depth:project(b.x,b.z).depth,draw:()=>player(b.x,b.z,{bowler:true,run:flight&&state.elapsed<0?run:flight?1-run*.16:.22,ball,deliver:b.deliver,held:b.held,letGo:b.letGo})});}
   const shotTime=ball&&state.shot?ball.duration+state.shot.error:0,sinceRelease=state.shot?(flight?state.elapsed-shotTime:isResult?state.elapsed+state.resultAge-shotTime:0):0,sight=strokePreview(),strokeMs=state.shot?state.elapsed+(isResult?(film?filmTime*1000:state.resultAge):0)-ball.duration:0,shotAge=state.shot?(sight&&!sight.contact&&state.shot.error<0?Cricket.R40.poseAge(ball,state.shot,strokeMs):ball.scoringVersion>=20?BallView.strokeAge(ball,state.shot,state.elapsed,isResult?(film?filmTime*1000:state.resultAge):0):Cricket.BatterRig.released(state.shot.error,sinceRelease)):null,footLead=sight&&shotAge!==null?clamp(strokeMs-shotAge,-200,320):0,miss=sight&&!sight.contact?strokeMiss(ball):null;
   const batterT=isResult&&res?.play?.kind==='through'?(state.elapsed+state.resultAge)/ball.duration:t,avoid=ball?.lengthName==='short'&&(!state.shot||state.shot.mode==='defend'&&(!isResult||!res?.contact))&&ball.contactH>1.45?Cricket.BatterRig.smooth((batterT-.65)/.30)*(1-Cricket.BatterRig.smooth(((isResult?state.resultAge:0)-500)/600)):0;
   const visualBall=film?filmBall(film,filmTime):flight&&state.elapsed>=0?BallView.incoming(ball,state.elapsed):replay&&(!frame.complete||['catch','take','pickup'].includes(frame.event.type)||frame.event.type==='four'&&seconds<=frame.event.time+.75)?BallView.replay(res.play,seconds,state.ballBridge):null,ballTime=film?film.impactMs/1000+filmTime:state.elapsed/1000+(replay?seconds:0),nearBatter=!runningNow&&visualBall&&Math.abs(visualBall.z)<2.2&&Math.abs(visualBall.x)<2;const nearFielder=visualBall&&!nearBatter?frame.fielders.filter(f=>Math.hypot(f.x-visualBall.x,f.z-visualBall.z)<.85&&visualBall.h<2.6).sort((a,b)=>Math.hypot(a.x-visualBall.x,a.z-visualBall.z)-Math.hypot(b.x-visualBall.x,b.z-visualBall.z))[0]?.id:null;if(replay&&(!film||filmTime>=0))drawAirTrail(res,seconds);if(visualBall)ballShadow(visualBall);
@@ -5321,7 +5626,11 @@ Rachin Ravindra|offspin|left|78|91|70|69|70|66|25|57|61`;
  // Android may bundle the pull-back and reversal into one pointer event.
  function gestureEvent(g,e){for(const sample of [...(e.getCoalescedEvents?.()||[]),e])if(sample.pointerId===g.id&&Number.isFinite(sample.clientX)&&Number.isFinite(sample.clientY))g=Gesture.move(g,g.id,sample.clientX,sample.clientY);return g;}
  function pointerMove(e){if(!gesture||e.pointerId!==gesture.id)return;if(gesture.bowling||gesture.bowlingAim||gesture.catchTap){if(e.cancelable)e.preventDefault();gesture.x=e.clientX;gesture.y=e.clientY;if(gesture.bowlingAim&&state.phase==='ready'){const g=gesture,dx=g.x-g.sx,dy=g.y-g.sy;if(!g.lineSwipe&&!g.ballSwipe){if(Math.abs(dx)>=18&&Math.abs(dx)>Math.abs(dy)*1.15)g.lineSwipe=true;else if(Math.abs(dy)>=18&&Math.abs(dy)>Math.abs(dx)*1.15)g.ballSwipe=true;}if(Math.hypot(g.x-g.hx,g.y-g.hy)>8){g.hx=g.x;g.hy=g.y;g.holdAge=0;}aimNudge(g);}return;}if(e.cancelable)e.preventDefault();gesture=gestureEvent(gesture,e);updateAim();}
- function pointerUp(e){if(!gesture||e.pointerId!==gesture.id)return;if(gesture.bowlingAim||gesture.catchTap){if(e.cancelable)e.preventDefault();const g={...gesture,x:e.clientX,y:e.clientY};clearGesture();if(g.catchTap)finishCatchTouch(g);else if(g.lineSwipe&&Math.abs(g.x-g.sx)>=32)shiftBowlingGallery('line',Math.sign(g.x-g.sx));else if(g.ballSwipe&&Math.abs(g.y-g.sy)>=32)shiftBowlingGallery('variation',g.y<g.sy?1:-1);return;}if(gesture.bowling){if(e.cancelable)e.preventDefault();const g={...gesture,x:e.clientX,y:e.clientY};clock(performance.now(),false);clearGesture();if(!paused)releaseBowling(g);return;}if(e.cancelable)e.preventDefault();const g=gestureEvent(gesture,e);clock(performance.now(),false);aimPreview={angle:g.angle,mode:g.mode,effort:Gesture.effort(g)};clearGesture();if(state.phase==='flight'&&!paused&&!state.fieldBrief&&!state.shot&&state.elapsed>=0&&g.ball===state.pending){const released=Gesture.release(g,e.pointerId,e.clientX,e.clientY,state.elapsed,state.pending.duration,state.pending.scoringVersion);state.shot={...released,...(recording?{playtestSwipe:{dx:Math.round(g.x-g.sx),dy:Math.round(g.y-g.sy),distance:Math.round(g.distance),backswing:!!g.backswing,surface:g.surface||'field'}}:{}),rawError:released.error,error:released.error-(app.timingOffset??0),...(state.motionVersion>=29?{visualVersion:29}:{})};const ms=Math.round(state.shot.error),limit=state.pending.scoringVersion>=15?Cricket.Contact.window(state.pending,state.match.batters[state.match.striker],state.shot):215;$('padLabel').textContent=Shot.describe(g.angle,g.mode,state.pending)+' · played';$('feedbackTitle').textContent=ms< -limit?'Released too early':ms>limit?'Released too late':'Shot played';$('feedbackDetail').textContent=ms< -limit?'Lift when the ball reaches the bat.':ms>limit?'The ball had already passed the bat.':'Following through…';$('quality').textContent=ms===0?'0 ms · on time':Math.abs(ms)+' ms '+(ms<0?'early':'late');$('quality').hidden=false;shotWriteDeferred=true;clock(lastFrame,true);}else{$('padLabel').textContent=Shot.describe(g.angle,g.mode,guideBall())+' · ready';if(state.phase==='flight'&&state.elapsed<0){$('feedbackTitle').textContent='Wait for the release';$('quality').hidden=true;}}renderTools();}
+ // R41, the owner's decision of 10 December 2026: a stroke let go more than half a second before the ball arrives is a slip
+ // of the thumb, not a stroke. It is not played and the batter may go again. Half a second is beyond every contact window
+ // and beyond the error a slower ball can draw, so nothing that was ever a real attempt is forgiven.
+ const FALSE_START=500;
+ function pointerUp(e){if(!gesture||e.pointerId!==gesture.id)return;if(gesture.bowlingAim||gesture.catchTap){if(e.cancelable)e.preventDefault();const g={...gesture,x:e.clientX,y:e.clientY};clearGesture();if(g.catchTap)finishCatchTouch(g);else if(g.lineSwipe&&Math.abs(g.x-g.sx)>=32)shiftBowlingGallery('line',Math.sign(g.x-g.sx));else if(g.ballSwipe&&Math.abs(g.y-g.sy)>=32)shiftBowlingGallery('variation',g.y<g.sy?1:-1);return;}if(gesture.bowling){if(e.cancelable)e.preventDefault();const g={...gesture,x:e.clientX,y:e.clientY};clock(performance.now(),false);clearGesture();if(!paused)releaseBowling(g);return;}if(e.cancelable)e.preventDefault();const g=gestureEvent(gesture,e);clock(performance.now(),false);aimPreview={angle:g.angle,mode:g.mode,effort:Gesture.effort(g)};clearGesture();if(state.phase==='flight'&&!paused&&!state.fieldBrief&&!state.shot&&state.elapsed>=0&&g.ball===state.pending){const released=Gesture.release(g,e.pointerId,e.clientX,e.clientY,state.elapsed,state.pending.duration,state.pending.scoringVersion);if(released.error-(app.timingOffset??0)< -FALSE_START){$('padLabel').textContent=Shot.describe(g.angle,g.mode,state.pending)+' · too early';$('feedbackTitle').textContent='Too early to count';$('feedbackDetail').textContent='Go again as the ball arrives.';$('quality').hidden=true;haptic('light');}else{state.shot={...released,...(recording?{playtestSwipe:{dx:Math.round(g.x-g.sx),dy:Math.round(g.y-g.sy),distance:Math.round(g.distance),backswing:!!g.backswing,surface:g.surface||'field'}}:{}),rawError:released.error,error:released.error-(app.timingOffset??0),...(state.motionVersion>=29?{visualVersion:29}:{})};const ms=Math.round(state.shot.error),limit=state.pending.scoringVersion>=15?Cricket.Contact.window(state.pending,state.match.batters[state.match.striker],state.shot):215;$('padLabel').textContent=Shot.describe(g.angle,g.mode,state.pending)+' · played';$('feedbackTitle').textContent=ms< -limit?'Released too early':ms>limit?'Released too late':'Shot played';$('feedbackDetail').textContent=ms< -limit?'Lift when the ball reaches the bat.':ms>limit?'The ball had already passed the bat.':'Following through…';$('quality').textContent=ms===0?'0 ms · on time':Math.abs(ms)+' ms '+(ms<0?'early':'late');$('quality').hidden=false;shotWriteDeferred=true;clock(lastFrame,true);}}else{$('padLabel').textContent=Shot.describe(g.angle,g.mode,guideBall())+' · ready';if(state.phase==='flight'&&state.elapsed<0){$('feedbackTitle').textContent='Wait for the release';$('quality').hidden=true;}}renderTools();}
  function pointerCancel(e){if(!gesture||e.pointerId!==gesture.id)return;clearGesture();if(state.phase==='flight')openDialog('menuDialog');}
  async function copyText(text){try{if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(text);return true;}}catch{}try{const area=document.createElement('textarea');area.value=text;area.style.position='fixed';area.style.opacity='0';$('shareDialog').append(area);area.select();const ok=document.execCommand('copy');area.remove();return ok;}catch{return false;}}
   // Bowling and fielding controls share the touch surfaces used for batting.
@@ -5441,10 +5750,15 @@ Rachin Ravindra|offspin|left|78|91|70|69|70|66|25|57|61`;
  function drawAirTrail(res,time){if(app.ballTrail===false||!res?.play||time>=res.play.event.time)return;const points=Cricket.FlightInfo.trail(res.play,time);ctx.save();for(let i=1;i<points.length;i++){ctx.globalAlpha=points[i].alpha*.36;worldLine(ctx,points[i-1],points[i],'#fbf0c7',Math.max(1,Math.min(2.2,project(points[i].x,points[i].z,points[i].h).unit*.06)));}ctx.restore();}
  function bowlingCamera(){const b=state.phase==='ready'?null:state.pending,owner=activeOwner(),arm=b?.arm||owner.arm;return{...Cricket.BowlingControl.camera(arm),x:runSide()*1.05};}
  function maybeToss(){if(!career()||!state.needsToss||!Cricket.Toss.available(state.contest)||state.pending)return false;openDialog('tossDialog');renderToss();return true;}
- let tossRevealAt=0;
+ // R41: the pitch report and the forecast are read before the coin goes up, and stay a tap away until the choice is made.
+ // The report is not then repeated as a banner before the first ball. Which toss has been briefed is not saved.
+ let tossRevealAt=0,tossBriefed=null;
  function revealToss(){if(!state.toss30||state.toss30.revealed)return;state.toss30.revealed=true;tossRevealAt=0;persist();renderToss();}
  function renderToss(){
-  const t=state.toss30,revealed=!!t&&(t.revealed||t.seen);
+  const t=state.toss30,revealed=!!t&&(t.revealed||t.seen),brief=!t?.choice&&tossBriefed!==state.contest.seed;
+  $('tossBrief').hidden=!brief;$('tossCall').hidden=brief;$('tossTitle').textContent=brief&&!t?'Before the toss':'The toss';$('tossReportBtn').hidden=!!t?.choice;$('tossBriefBtn').textContent=t?'Back to the toss':'To the toss';
+  if(brief){$('tossVenue').textContent=venue().name+(isTest()?' · Day 1':' · T20');pitchInto('tossSurface','tossLines','tossBall');$('tossForecast').replaceChildren(...forecastTiles());}
+  else{const r=Cricket.Conditions.report(state.match),f=Cricket.Rain.forecast(state.contest),later=Math.max(0,...f.slice(1).map(x=>x.rain));$('tossConditions').textContent=t?.choice?'':measureText(r.surface+' · '+r.sky+(f.length?' Rain '+f[0].rain+'%'+(later>f[0].rain?', '+later+'% later':'')+'.':''));}
   for(const id of ['headsBtn','tailsBtn'])$(id).hidden=!!t;
   if(t&&!revealed&&!tossRevealAt)tossRevealAt=performance.now()+(reducedMotion?300:1800);
   $('tossCoin').dataset.face=t?.face||'heads';$('tossCoin').dataset.revealed=String(!!revealed);$('tossCoin').dataset.called=String(!!t);$('tossCoin').setAttribute('aria-label',revealed?t.face:'Coin');
@@ -5453,14 +5767,14 @@ Rachin Ravindra|offspin|left|78|91|70|69|70|66|25|57|61`;
   $('tossDecision').hidden=!revealed||!!t.choice;$('tossContinueBtn').hidden=!revealed||!t.choice;
   for(const id of ['tossBatBtn','tossBowlBtn','tossContinueBtn'])$(id).disabled=!revealed;
  }
- function callToss(call){if(!paused||!state.needsToss||state.toss30)return;tossRevealAt=0;state.toss30=Cricket.Toss.call(state.contest,call);if(state.toss30.choice)syncContest(Cricket.Toss.choose(state.contest,state.toss30,state.toss30.choice));persist();renderToss();}
+ function callToss(call){if(!paused||!state.needsToss||state.toss30)return;tossBriefed=state.contest.seed;tossRevealAt=0;state.toss30=Cricket.Toss.call(state.contest,call);if(state.toss30.choice)syncContest(Cricket.Toss.choose(state.contest,state.toss30,state.toss30.choice));persist();renderToss();}
  function chooseToss(choice){if(!paused||!state.toss30?.revealed||state.toss30.choice)return;state.toss30.choice=choice;syncContest(Cricket.Toss.choose(state.contest,state.toss30,choice));persist();renderToss();}
- function finishToss(){if(!state.toss30?.choice||!state.toss30.revealed)return;state.toss30.seen=true;state.needsToss=false;persist();closeDialogs();}
+ function finishToss(){if(!state.toss30?.choice||!state.toss30.revealed)return;state.toss30.seen=true;state.needsToss=false;if(tossBriefed===state.contest.seed)state.banners={...bannerMarks(),pitch:true};persist();closeDialogs();}
  $('bowlerSelect').addEventListener('change',()=>{if(!bowling()||state.phase!=='ready')return;try{replaceInnings(Cricket.BowlingControl.choose(state.match,Number($('bowlerSelect').value)));state.bowlingPlan=null;bowlingFormKey='';persist();renderUI();}catch(e){$('feedbackDetail').textContent=e.message;}});
  $('fieldSelect').addEventListener('change',()=>{if(!bowling()||state.phase!=='ready'||paused)return;bowlingPlan().field=$('fieldSelect').value;persist();renderUI();});
  $('bowlingGuideToggle').addEventListener('change',()=>{app.bowlingGuide=$('bowlingGuideToggle').checked;persist();});$('ballTrailToggle').addEventListener('change',()=>{app.ballTrail=$('ballTrailToggle').checked;persist();});
  for(const [id,delta]of [['bowlingMinusBtn',-10],['bowlingPlusBtn',10],['bowlingResetBtn',0]])$(id).addEventListener('click',()=>{if(!paused)return;app.bowlingOffset=delta?clamp((app.bowlingOffset||0)+delta,-200,200):0;persist();renderSettings();});
- $('headsBtn').addEventListener('click',()=>callToss('heads'));$('tailsBtn').addEventListener('click',()=>callToss('tails'));$('tossBatBtn').addEventListener('click',()=>chooseToss('bat'));$('tossBowlBtn').addEventListener('click',()=>chooseToss('bowl'));$('tossContinueBtn').addEventListener('click',finishToss);
+ $('headsBtn').addEventListener('click',()=>callToss('heads'));$('tailsBtn').addEventListener('click',()=>callToss('tails'));$('tossBatBtn').addEventListener('click',()=>chooseToss('bat'));$('tossBowlBtn').addEventListener('click',()=>chooseToss('bowl'));$('tossContinueBtn').addEventListener('click',finishToss);$('tossBriefBtn').addEventListener('click',()=>{if(!state.needsToss)return;tossBriefed=state.contest.seed;renderToss();});$('tossReportBtn').addEventListener('click',()=>{if(!state.needsToss||state.toss30?.choice)return;tossBriefed=null;renderToss();});
 
  $('shareBtn').addEventListener('click',()=>openDialog('shareDialog'));
  $('shareGameBtn').addEventListener('click',async()=>{if(navigator.share){try{await navigator.share({title:'Cricket · The crease',text:'Try this cricket game and tell me what needs fixing.',url:GAME_URL});$('shareStatus').textContent='';return;}catch(e){if(e.name==='AbortError')return;}}$('shareStatus').textContent=await copyText(GAME_URL)?'Game link copied. Send it to your friends.':'Select and copy the game link above.';});

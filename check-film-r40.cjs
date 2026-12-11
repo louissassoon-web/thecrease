@@ -45,16 +45,18 @@ function closeExample(source,delta){
 (async()=>{
  const initial=await open(),shots=examples(initial.u.get().match);
  const b=mount(initial,shots.byes),p=b.live.play,end=p.event.time;
- // The clock runs, as it does in play: the main view is kept while the ball is in it, then the picture goes to the ball.
- let held=0,followed=0;
+ // The clock runs, as it does in play: the main view is kept while the ball is in it. R41, on the owner's decision of
+ // 10 December 2026: the picture goes to the ball only when a fielder is close behind it. Byes with nobody near are seen
+ // out from the main view, which from the bowler's end looks straight at them (check-r41.cjs has the chases).
+ const chased=p.event.chaser&&p.event.chaser.arrival-end<=1.6;let held=0,followed=0,first=null;
  for(let n=0;n<900;n++){
   initial.step(50);initial.u.drawField(0);const age=C.Fielding.playback(p,b.resultAge);if(age>end+.5)break;
-  const cam=initial.u.presentation().camera,ball=C.Fielding.ballAt(p,age);inFrame(cam,ball);
+  const cam=initial.u.presentation().camera,ball=C.Fielding.ballAt(p,age);inFrame(cam,ball);first??=copy(cam);
   if(age<.2){assert.ok(cam.tz>p.keeper.z,'The main view was left while the ball was still in it');held++;}
-  if(age>end+.1){assert.ok(cam.tz<p.keeper.z-5,'Camera returned to the pitch at the boundary');followed++;}
+  if(age>end+.1){if(chased)assert.ok(cam.tz<p.keeper.z-5,'Camera returned to the pitch at the boundary');else assert.deepEqual(copy(cam),first,'The main view was left for byes nobody was chasing');followed++;}
  }
  assert.ok(held>0&&followed>0);
- console.log('PASS Four byes stay visible from contact to the rope and the camera holds the boundary.');
+ console.log('PASS Four byes stay visible from contact to the rope, followed only if a fielder is close behind them.');
  for(const selected of [0,1]){
   const h=await open(),a=copy(shots.pickup),p=a.r.play,t=p.event.time;
   a.r=C.Running.finish(a.r,[C.Running.leg(t-.32,0)],p.throw);

@@ -155,7 +155,8 @@ export function createRenderer({ canvas, Cricket }) {
   const rope = info.rope || { x: 62, z: 70 }, ring = [];
   for (let i = 0; i < 160; i++) { const a = i * Math.PI / 80; ring.push(new Vector3(-Math.sin(a) * rope.x, .025, Math.cos(a) * rope.z)); }
   statics.add(new LineLoop(new BufferGeometry().setFromPoints(ring), new LineBasicMaterial({ color: '#ede7ca' })));
-  for (const z of [-69, 69]) { const screen = new Mesh(new BoxGeometry(7.6, 3.8, .2), material(info.test ? '#e9e7d9' : '#273638')); screen.position.set(0, 2.0, z); statics.add(screen); }
+  // The sightscreens stand beyond the rope, in front of the boundary boards.
+  for (const z of [-1, 1].map(end => end * Math.max(69, rope.z + 2.6))) { const screen = new Mesh(new BoxGeometry(7.6, 3.8, .2), material(info.test ? '#e9e7d9' : '#273638')); screen.position.set(0, 2.0, z); statics.add(screen); }
  }
 
  function projection() {
