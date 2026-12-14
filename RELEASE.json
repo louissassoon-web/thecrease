@@ -1,11 +1,11 @@
 {
-  "sourceRevision": 43,
+  "sourceRevision": 44,
   "scoringVersion": 43,
   "saveSchema": 5,
   "playerProfileVersion": 19,
-  "date": "2026-12-11",
+  "date": "2026-12-14",
   "design": "https://claude.ai/code/artifact/45ee297f-2076-43fb-b295-b50f74f8ca90",
-  "htmlSha256": "76107094b63036134e32b3eabe1d93fd8b147d57d596db726abda5d34a072c6c",
+  "htmlSha256": "f78f05bfb721ffc3519d3c2359f7ba698340496614a3c30c6e2a3257e44bdad1",
   "harnessSha256": "38451d18725071dcd7bb157ce34812b5f567798c49a277f3c8feaa0b91e93166",
   "url": "https://cricket-three-over.workspace-710372.chatgpt.site",
   "balance": {
@@ -13,14 +13,14 @@
     "total": 48,
     "disputedFailures": []
   },
-  "reviewGroupsPassed": 181,
-  "report": "validation-v43/REPORT.md",
+  "reviewGroupsPassed": 189,
+  "report": "validation-v44/REPORT.md",
   "notes": "APP_STORE_READINESS.md",
-  "previousHtmlSha256": "c5e9eff6501ac0615f0d75308962cbaf0cb749bac1a07353d721574129322468",
-  "localChanges": "R43: the striker is reshaped on films of batters, under scoring version 43. He waits bent over a bat grounded by his back foot with his hips back, taps it, lifts it straight back for every stroke but a sweep, takes his weight through onto a bent front knee on a front-foot drive (front knee 59 degrees and back knee 28 against the film's 60 and 32), carries his hands up in front of his chest and finishes over his shoulder; a batter raising his bat stands up to do it. The engine judges a ball that beats the bat against the figure as drawn, so this is a rule change: balls of version 41 and earlier keep the figure and the verdicts they had, and the balance and acceptance harnesses were re-run. The bowler is unchanged: three more bowling films were looked at, one gave timing that agrees with the first film on the arm and was not enough to move the stride, one shows no bowler close enough, and one is a watermarked preview of paid stock and was not used. No new dependencies.",
-  "baseCommit": "96057fc2a69891071cc7da1d9fbe5a517f9cb633",
-  "offlineShellVersion": "r43",
-  "offlineReport": "validation-v43/offline.txt",
+  "previousHtmlSha256": "76107094b63036134e32b3eabe1d93fd8b147d57d596db726abda5d34a072c6c",
+  "localChanges": "R44: presentation only; the engine, the balance figures and scoring version 43 are revision 43's, ball for ball. A batter who reaches a milestone is shown raising his bat in a close shot of his own with the banner beneath him, where the banner used to cover him. The wicketkeeper is shaped on a film of one: he goes down as the bowler runs in, comes up with the ball, takes it on a wide base with his hips at its height, gives with his hands, and wears pads. The bowler's delivery stride and the path of his hips over it are measured from a film taken from the side: a stride of 1.35 m where the hand-set one was 1.02 m, with a straight front leg at landing; his release and follow-through are as they were, and from either end of the pitch the change is slight. That side-on film is a watermarked iStock preview, measured on the owner's instruction of 11 December 2026: nothing of the clip is in the build or the repository, and whether iStock's terms allow a preview to be used so is the owner's question. No new dependencies.",
+  "baseCommit": "f8c98f4d37cf74592fa9d0e8644b28cc38391f18",
+  "offlineShellVersion": "r44",
+  "offlineReport": "validation-v44/offline.txt",
   "acceptance": {
     "harness": "check-balance-r38.cjs",
     "passed": 51,
@@ -28,8 +28,12 @@
   },
   "pitchModel": 39,
   "measures": {
-    "tool": "tools/motion/batbody.cjs",
-    "report": "validation-v43/REPORT.md",
+    "tool": "tools/motion/bowlside.cjs",
+    "report": "validation-v44/REPORT.md",
+    "revision43": {
+      "tool": "tools/motion/batbody.cjs",
+      "report": "validation-v43/REPORT.md"
+    },
     "revision42": {
       "tool": "tools/motion/bowlfit.cjs",
       "report": "validation-v42/REPORT.md"
@@ -60,8 +64,20 @@
       "source": "Pexels videos 15172075 (a batter from the off side) and 16592759 (a batter from behind); 15061640 was looked at and not measured",
       "measurements": "tools/motion/bat-film.json",
       "acknowledgement": "Settings, beside the font licences"
+    },
+    "keeping": {
+      "source": "Pexels video 15061640, an adult wicketkeeper in a net seen from behind, 60 frames a second",
+      "measurements": "tools/motion/keeper-film.json",
+      "acknowledgement": "Settings, beside the font licences"
+    },
+    "stride": {
+      "source": "iStock video 848620040, a watermarked preview: an adult right-arm bowler filmed from the side, 24 frames a second, slowed about five times. Measured on the owner's instruction of 11 December 2026; not licensed, and nothing of the clip is in the build or the repository",
+      "measurements": "tools/motion/bowl-side-film.json",
+      "acknowledgement": "Settings, beside the font licences"
     }
   },
   "actionModel": 42,
-  "strikerModel": 43
+  "strikerModel": 43,
+  "keeperModel": 44,
+  "strideModel": 44
 }

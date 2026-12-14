@@ -91,8 +91,10 @@ await check('The action holds together: feet stay where they are planted, limbs 
   }
   const spread=a=>Math.max(...a.map(q=>Math.hypot(q.x-a[0].x,q.z-a[0].z)));
   assert.ok(spread(back)<1e-9,'back foot '+spread(back));assert.ok(spread(front)<.012,'front foot '+spread(front));
-  // The back foot lands by the bowling crease and the front foot behind the popping crease: a fair delivery.
-  assert.ok(Math.abs(back[0].z-C.Rules.wickets[1])<.25&&front[0].z>C.Rules.crease[1]+.1,JSON.stringify({back:back[0],front:front[0]}));
+  // The front foot lands behind the popping crease: a fair delivery. R44: the stride between the feet is the side
+  // film's, 1.35 m for this figure where the hand-set one was 1.02 m, so the back foot now lands some way behind the
+  // bowling crease where it used to land on it (this line asked for within 0.25 m of the crease until revision 44).
+  assert.ok(back[0].z-C.Rules.wickets[1]>.25&&back[0].z-C.Rules.wickets[1]<.55&&front[0].z>C.Rules.crease[1]+.1&&Math.abs(back[0].z-front[0].z-1.35)<.02,JSON.stringify({back:back[0],front:front[0]}));
   // Held, then let go at any moment the game allows: no joint jumps as the hand is released.
   for(const age of [450,690,933,1135,1400]){let was=held(ball,age).joints;const phase=C.BowlingControl.phase(age);
    for(let ms=0;ms<=900;ms+=2){const now=figure(ball,B.clock.released(phase,ms),{letGo:(phase-1)*B.turn,bowlingPhase:phase}).joints;for(let k=0;k<now.length;k++)assert.ok(len(now[k],was[k])<.09,'release at '+age+', joint '+k+', '+ms+' ms');was=now;}}
