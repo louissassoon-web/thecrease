@@ -1432,7 +1432,9 @@ globalThis.Cricket = (() => {
  BatterRig.salute=function(p,amount,hand='right',stand=false){
   if(!amount)return p;const {v,add,sub,mul,unit,mix,ik,cross}=this,sign=hand==='left'?-1:1,k=clamp(amount,0,1);
   // R43: a batter who stands bent over his bat straightens up to raise it.
-  if(stand){const rise=mul(sub(add(p.pelvis,v(sign*.07,.49,0)),p.shoulders),this.smooth(k));p={...p,shoulders:add(p.shoulders,rise),leftShoulder:add(p.leftShoulder,rise),rightShoulder:add(p.rightShoulder,rise),head:add(p.head,rise)};}
+  if(stand){const tall=stand==='tall',rise=mul(sub(add(p.pelvis,v(sign*.07,.49,0)),p.shoulders),tall?1:this.smooth(k));p={...p,shoulders:add(p.shoulders,rise),leftShoulder:add(p.leftShoulder,rise),rightShoulder:add(p.rightShoulder,rise),head:add(p.head,rise)};
+   // R44: a batter who salutes away from his crease has not taken guard. He stands with the bat at his side and raises it from there.
+   if(tall)p={...p,grip:add(p.rightShoulder,v(sign*.14,-.5,.05)),direction:unit(v(sign*.1,-.99,.06)),leftWrist:add(p.leftShoulder,v(-sign*.08,-.48,.03))};}
   const grip=mix(p.grip,add(p.rightShoulder,v(sign*.25,.36,.06)),k),direction=unit(mix(p.direction,unit(v(sign*.24,.96,.04)),k)),face=unit(cross(cross(direction,v(0,0,1)),direction));
   const leftTarget=mix(p.leftWrist,add(p.leftShoulder,v(-sign*.08,-.48,.03)),k),rightTarget=add(grip,mul(direction,.07)),left=ik(p.leftShoulder,leftTarget,.31,.28,add(p.leftShoulder,v(-sign*.4,-.25,.2))),right=ik(p.rightShoulder,rightTarget,.31,.28,add(p.rightShoulder,v(sign*.45,.05,.15)));
   return{...p,grip,direction,batFace:face,batWidth:unit(cross(direction,face)),leftWrist:left.end,leftElbow:left.joint,rightWrist:right.end,rightElbow:right.joint,knob:sub(grip,mul(direction,.13)),bladeTop:add(grip,mul(direction,.11)),toe:add(grip,mul(direction,.70)),sweetSpot:add(grip,mul(direction,.54))};
@@ -3299,6 +3301,15 @@ Rachin Ravindra|offspin|left|78|91|70|69|70|66|25|57|61`;
  // was taken from behind, so how far each joint is ahead of or behind the body is set by hand to the proportions of
  // this rig; the film's left-armer is drawn here as a right-armer and mirrored for a left-armer. He stands taller at
  // release than the film's bowler, because his hand has to reach the height the game releases the ball from.
+ // R44: a second film, taken from the side, gives what the first could not: the length of the delivery stride and the
+ // path of the hips over it (tools/motion/README.md; bowl-side-film.json). Its bowler's stride is about one and a half
+ // times his leg where the hand-set one was 1.16 times the rig's; he lands with his hips further behind the back foot,
+ // carries them further over it, and lands the front foot at the reach of a straight leg, hips lower, before the knee
+ // gives and braces. The hips' travel and height from landing to release and both feet's travel along the pitch now
+ // follow that film at this rig's size: a stride of 1.35 m where it was 1.02 m, so the back foot lands about 0.4 m
+ // behind the bowling crease. The release, the follow-through and everything measured from behind are as they were:
+ // that film's bowler lets go lower, with a bent front knee and his arm past upright, and this one cannot, because the
+ // game releases the ball from a fixed height. Seen from either end, where the game shows him, the change is slight.
  // Presentation only. The engine and the manual release still read the pose revision 40 drew (they never pass
  // `deliver`), so the hand height that sets a manually bowled ball is untouched, and while the player holds the ball
  // the drawn hand is held on that height and on the line of the release point. Along the pitch the hand is where the
@@ -3320,11 +3331,11 @@ Rachin Ravindra|offspin|left|78|91|70|69|70|66|25|57|61`;
    return out;
   },
   // The middle of the hips: side, height, forward.
-  pelvis:[[-.45,-.02,.90,-1.74],[-.40,-.03,.95,-1.48],[-.35,-.04,.85,-1.22],[-.30,-.03,.82,-1.02],[-.25,-.02,.82,-.84],[-.20,0,.80,-.68],[-.15,.03,.78,-.52],[-.10,.04,.82,-.385],[-.05,.05,.87,-.245],[0,.055,.92,-.10],[.05,.03,.92,.03],[.10,0,.89,.15],[.20,-.06,.84,.40],[.35,-.12,.86,.72],[.50,-.12,.88,.98],[.65,-.10,.87,1.16],[.85,-.04,.85,1.28],[1,0,.845,1.30]],
+  pelvis:[[-.45,-.02,.90,-2.12],[-.40,-.03,.95,-1.86],[-.35,-.04,.85,-1.60],[-.30,-.03,.82,-1.36],[-.25,-.02,.82,-1.13],[-.20,0,.79,-.90],[-.15,.03,.73,-.61],[-.10,.04,.79,-.40],[-.05,.05,.86,-.25],[0,.055,.92,-.10],[.05,.03,.92,.03],[.10,0,.89,.15],[.20,-.06,.84,.40],[.35,-.12,.86,.72],[.50,-.12,.88,.98],[.65,-.10,.87,1.16],[.85,-.04,.85,1.28],[1,0,.845,1.30]],
   // The ankles: [0] the back foot, on the bowling-arm side, and [1] the front foot.
   feet:[
-   [[-.45,.04,.36,-2.01],[-.40,.06,.20,-1.48],[-.35,.07,.055,-1],[-.19,.07,.055,-1],[-.15,.07,.09,-.98],[-.10,.08,.11,-.88],[-.05,.10,.16,-.74],[0,.13,.28,-.58],[.05,.15,.40,-.36],[.10,.13,.42,-.10],[.16,.10,.28,.30],[.21,.08,.12,.66],[.24,.06,.055,.78],[.46,.06,.055,.78],[.52,.07,.12,.84],[.66,.10,.10,1.14],[.80,.13,.055,1.30],[1,.13,.055,1.30]],
-   [[-.45,-.05,.095,-2.05],[-.40,-.12,.30,-1.72],[-.35,-.14,.40,-1.20],[-.28,-.14,.48,-.74],[-.22,-.12,.38,-.32],[-.17,-.09,.15,-.05],[-.15,-.08,.07,.02],[-.13,-.08,.055,.02],[.16,-.08,.055,.02],[.22,-.08,.14,.06],[.30,-.09,.22,.45],[.40,-.11,.14,1],[.47,-.12,.07,1.28],[.50,-.13,.055,1.33],[1,-.13,.055,1.33]]],
+   [[-.45,.04,.36,-2.39],[-.40,.06,.20,-1.83],[-.35,.07,.055,-1.33],[-.19,.07,.055,-1.33],[-.15,.07,.15,-1.17],[-.10,.08,.19,-.98],[-.05,.10,.21,-.76],[0,.13,.28,-.58],[.05,.15,.40,-.36],[.10,.13,.42,-.10],[.16,.10,.28,.30],[.21,.08,.12,.66],[.24,.06,.055,.78],[.46,.06,.055,.78],[.52,.07,.12,.84],[.66,.10,.10,1.14],[.80,.13,.055,1.30],[1,.13,.055,1.30]],
+   [[-.45,-.05,.095,-2.43],[-.40,-.12,.30,-2.16],[-.35,-.14,.40,-1.58],[-.30,-.14,.47,-1.06],[-.25,-.13,.44,-.63],[-.20,-.11,.29,-.28],[-.17,-.09,.15,-.08],[-.15,-.08,.07,.02],[-.13,-.08,.055,.02],[.16,-.08,.055,.02],[.22,-.08,.14,.06],[.30,-.09,.22,.45],[.40,-.11,.14,1],[.47,-.12,.07,1.28],[.50,-.13,.055,1.33],[1,-.13,.055,1.33]]],
   // Degrees. The trunk leans away from the bowling arm and forward. The shoulders and the hips turn (positive with the
   // bowling side drawn back, as he lands side-on) and the shoulders tilt (positive with the bowling shoulder high).
   trunk:[[-.45,0,8],[-.35,-5,-8],[-.27,-8,-13],[-.15,0,-4],[-.10,10,3],[-.05,18,10],[0,23,17],[.05,26,38],[.10,26,58],[.18,22,66],[.25,18,66],[.33,12,56],[.42,6,40],[.55,2,20],[.75,0,6],[.9,0,4]],
@@ -3416,5 +3427,51 @@ Rachin Ravindra|offspin|left|78|91|70|69|70|66|25|57|61`;
   return{front:facing,side:v(facing.z,0,-facing.x),up:v(0,1,0),look:front,pelvis:pose.pelvis,shoulders:pose.shoulders,head:pose.head,hips:pose.hips,knees:legs.map(l=>l.joint),ankles:legs.map(l=>l.end),roots:pose.roots,elbows:arms.map(a=>a.joint),
    wrists:arms.map((a,i)=>i===B&&f.held&&rule>=1?v(a.end.x,height,a.end.z):a.end),targets:pose.hands,crouch:.035};
  };
- return Object.freeze({Bowl,Gait,R43,R41,R40,Story,Reverse,Rain,TestRhythm,Ends,Execution,ReturnControl,BowlingControl,CatchControl,Catching,FlightInfo,Toss,Appearance,Commentary,Broadcast,Economy,BallView,Players,Presentation,Weather,PreDelivery,Restart,Tactics,Contact,Rules,Running,TeamField,LiveBall,Hand,SoundDesign,Crowd,Stadium,Conditions,Bowling,RNG,Delivery,Shot,Strokes,LegacyShot,ShotV3,Ground,Fielding,BallFlight,NormalBall,View,BatterRig,FielderRig,Match,Save,Squad,Innings,Contest,Opposition,Season,CareerSave,Gesture,Rotation,BOWLERS,FIELDS,clamp,lerp});
+ // --- Revision 44: the wicketkeeper, shaped on a film of one. ---
+ // Until now the keeper stood half crouched with his feet together and his hands on his hips, and held a take where
+ // the ball met his gloves. He now has a keeper's two postures. Set: feet apart, knees bent, gloves together in front
+ // of him. Down: feet wide, hips low, trunk well forward, gloves near the ground. He goes down as the bowler runs in,
+ // comes up to set with the ball, takes it on a wide base with his hips and trunk at the height of the ball, gives
+ // with his hands and straightens. The width of the feet, the height of the hips and the trunk's angle when he is down
+ // are measured from a film of a keeper seen from behind (tools/motion/README.md); the gloves are held together as the
+ // coaching books have it, where the film's keeper rests his on his knees. Presentation only: the engine never passes
+ // `keeping`, and what the keeper reaches is decided by the fielding rules, not by this figure.
+ const Keeper=Object.freeze({
+  down:Object.freeze({feet:.80,hips:.575,back:-.05,lean:55*Math.PI/180,gloves:Object.freeze([.085,.32,.52])}),
+  set:Object.freeze({feet:.60,hips:.74,back:-.03,lean:25*Math.PI/180,gloves:Object.freeze([.085,.68,.38])}),
+  give:.22,giveTime:.25,
+  // For a take: how high his hips are and how far his trunk leans, by the height of the ball in his gloves.
+  take(h){const low=clamp((h-.3)/.6,0,1),high=clamp((h-.9)/.6,0,1);return{hips:lerp(lerp(.56,.76,low),.86,high),lean:lerp(lerp(60,25,low),8,high)*Math.PI/180};}});
+ const fielderPoseV42=FielderRig.pose;
+ FielderRig.pose=function(f,time){
+  const base=fielderPoseV42.call(this,f,time);
+  if(!(f.keeping>=44&&f.id==='keeper')||f.ceremony||f.batting||f.bowling||f.action==='throw'||f.action==='break')return base;
+  const R=BatterRig,{v,add,sub,mul,unit,mix,ik,smooth,length}=R,{front,side}=base,p=(s,h,a=0)=>add(mul(side,s),add(v(0,h,0),mul(front,a))),
+   still=1-clamp(f.gait??(f.moving?1:0),0,1),alert=clamp(f.alert??f.ready??0,0,1)*still,down=Math.min(alert,clamp(f.ready||0,0,1)*still),
+   taking=f.hands&&f.action!=='run'?clamp(f.actionBlend||0,0,1)*still:0,given=f.taken>0?smooth(f.taken/Keeper.giveTime)*taking:0;
+  if(alert<=0&&taking<=0)return base;
+  const jump=f.jump||0,trunk=angle=>p(0,.49*Math.cos(angle),.49*Math.sin(angle)),gloves=g=>[-1,1].map(sign=>p(sign*g[0],g[1],g[2])),
+   // Waiting: from standing easy, through set, to down.
+   wait=(easy,set,low)=>mix(mix(easy,set,alert),low,down),was=sub(base.shoulders,base.pelvis),
+   waiting={pelvis:wait(base.pelvis,p(0,Keeper.set.hips,Keeper.set.back),p(0,Keeper.down.hips,Keeper.down.back)),lean:wait(was,trunk(Keeper.set.lean),trunk(Keeper.down.lean)),
+    ankles:[-1,1].map((sign,i)=>wait(base.ankles[i],p(sign*Keeper.set.feet/2,.055,0),p(sign*Keeper.down.feet/2,.055,0))),hands:[0,1].map(i=>wait(base.targets[i],gloves(Keeper.set.gloves)[i],gloves(Keeper.down.gloves)[i]))},
+   // The take: a wide base, hips and trunk at the height of the ball, the gloves together on it.
+   raw=f.hands?sub(v(f.hands.x,f.hands.h,f.hands.z),v(f.x,0,f.z)):v(0,.9,.4),reach=Math.hypot(raw.x,raw.z),ball=reach>.72?v(raw.x*.72/reach,raw.y,raw.z*.72/reach):raw,at=Keeper.take(raw.y),
+   pelvis=mix(waiting.pelvis,v(base.pelvis.x,Math.min(.86,at.hips+.05*given)+jump,base.pelvis.z),taking),hips=[add(pelvis,mul(side,-.13)),add(pelvis,mul(side,.13))],
+   ankles=[-1,1].map((sign,i)=>mix(waiting.ankles[i],p(sign*Keeper.down.feet/2,.055+jump,0),.85*taking)),wide=Math.max(alert*.6,down,.85*taking),
+   // The knees go out over the feet.
+   legs=hips.map((hip,i)=>ik(hip,ankles[i],.45,.43,add(hip,add(mul(front,.6),add(mul(side,(i?1:-1)*.5*wide),v(0,-.3,0)))))),
+   lent=mix(waiting.lean,trunk(at.lean*(1-.3*given)),taking),reached=[-1,1].map((sign,i)=>mix(waiting.hands[i],add(ball,mul(side,sign*.075)),taking)),
+   // The give: once the ball is in the gloves they come back towards the body.
+   middle=mul(add(reached[0],reached[1]),.5),home=sub(add(pelvis,p(0,.22,.20)),middle),back=length(home)>1e-6?mul(unit(home),Math.min(Keeper.give,.6*length(home))*given):v(),
+   hands=reached.map(hand=>add(hand,back)),posed=Math.max(alert,taking);
+  // The trunk keeps its length, then leans as far as the gloves need, as the rig does for every fielder.
+  let shoulders=add(pelvis,mul(unit(lent),lerp(length(was),.49,posed))),roots=base.roots.map(root=>add(shoulders,sub(root,base.shoulders))),lean=v();
+  for(let pass=0;pass<5;pass++)for(let i=0;i<2;i++){const d=sub(hands[i],add(roots[i],lean)),excess=length(d)-.578;if(excess>0)lean=add(lean,mul(unit(d),excess*.6));}
+  if(length(lean)>.28)lean=mul(unit(lean),.28);shoulders=add(shoulders,lean);roots=roots.map(root=>add(root,lean));
+  const arms=roots.map((root,i)=>ik(root,hands[i],.31,.28,add(root,add(mul(side,i?.55:-.55),add(mul(front,.12),v(0,-.45,0)))))),
+   head=add(shoulders,mix(sub(base.head,base.shoulders),p(0,.20,.10),down*(1-taking)));
+  return{...base,pelvis,shoulders,head,hips,knees:legs.map(l=>l.joint),ankles:legs.map(l=>l.end),roots,elbows:arms.map(a=>a.joint),wrists:arms.map(a=>a.end),targets:hands,crouch:.88-pelvis.y};
+ };
+ return Object.freeze({Bowl,Gait,Keeper,R43,R41,R40,Story,Reverse,Rain,TestRhythm,Ends,Execution,ReturnControl,BowlingControl,CatchControl,Catching,FlightInfo,Toss,Appearance,Commentary,Broadcast,Economy,BallView,Players,Presentation,Weather,PreDelivery,Restart,Tactics,Contact,Rules,Running,TeamField,LiveBall,Hand,SoundDesign,Crowd,Stadium,Conditions,Bowling,RNG,Delivery,Shot,Strokes,LegacyShot,ShotV3,Ground,Fielding,BallFlight,NormalBall,View,BatterRig,FielderRig,Match,Save,Squad,Innings,Contest,Opposition,Season,CareerSave,Gesture,Rotation,BOWLERS,FIELDS,clamp,lerp});
 })();

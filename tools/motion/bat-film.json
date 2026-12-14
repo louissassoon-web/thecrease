@@ -855,7 +855,8 @@
  "notUsed": [
   {
    "film": "an iStock preview (iStock 848620040), a side-on slow-motion film of an adult bowler",
-   "why": "a watermarked preview of paid stock. It was looked at once to see what it was and nothing was measured from it. It is the view the bowler's fore-and-aft shape needs: licensed, or matched by a free film, it would let that shape be measured where it is now set by hand."
+   "why": "a watermarked preview of paid stock. It was looked at once to see what it was and nothing was measured from it. It is the view the bowler's fore-and-aft shape needs: licensed, or matched by a free film, it would let that shape be measured where it is now set by hand.",
+   "since": "True of revision 43. Revision 44 measured this clip, on the owner's instruction of 11 December 2026 to use it for the mechanics and not to show it: see bowl-side-film.json and PROJECT_NOTES.md. Nothing of the clip itself is in the game or in this repository."
   }
  ]
 }

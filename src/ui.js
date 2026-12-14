@@ -274,7 +274,7 @@
  function canSpeedReplay(){return !currentFilm()&&!returnChoiceWaiting()&&!returnChanceAhead()&&!paused&&!simulating&&resultPhase()&&!!lastResult()?.play&&playback()<replayEnd();}
  function betweenDelay(){return lastResult()?.wicket?1800:1300;}
  function celebrationDone(){return !Number.isFinite(state.celebrationAge)||state.celebrationAge>=Cricket.Presentation.duration(lastResult());}
- function renderCelebration(){const e=!currentFilm()&&resultPhase()&&resultRevealed()&&!simulating?Cricket.Presentation.celebration(lastResult(),state.celebrationAge):null;$('celebration').hidden=!e;$('fieldArena').dataset.celebrating=String(!!e);document.documentElement.dataset.motion=reducedMotion?'reduced':'calm';if(!e)return;$('celebration').style.opacity=String(reducedMotion?1:e.alpha);$('celebration').dataset.milestone=String(!!e.value);for(const [id,value]of [['celebrationValue',e.numeral],['celebrationTitle',e.caption],['celebrationDetail',e.kind==='six'&&lastResult()?.sixDistance?(units==='imperial'?Math.round(lastResult().sixDistance*1.0936133)+' yard six':lastResult().sixDistance+' metre six'):e.detail]])if($(id).textContent!==value)$(id).textContent=value;}
+ function renderCelebration(){const e=!currentFilm()&&resultPhase()&&resultRevealed()&&!simulating?Cricket.Presentation.celebration(lastResult(),state.celebrationAge):null;$('celebration').hidden=!e;$('fieldArena').dataset.celebrating=String(!!e);$('fieldArena').dataset.salute=String(!reducedMotion&&!!e?.value&&e.kind!=='team');document.documentElement.dataset.motion=reducedMotion?'reduced':'calm';if(!e)return;$('celebration').style.opacity=String(reducedMotion?1:e.alpha);$('celebration').dataset.milestone=String(!!e.value);for(const [id,value]of [['celebrationValue',e.numeral],['celebrationTitle',e.caption],['celebrationDetail',e.kind==='six'&&lastResult()?.sixDistance?(units==='imperial'?Math.round(lastResult().sixDistance*1.0936133)+' yard six':lastResult().sixDistance+' metre six'):e.detail]])if($(id).textContent!==value)$(id).textContent=value;}
  // R39 banners: the pitch report before the first ball, stumps and the next morning's report in a Test, and the
  // new ball after 80 overs. One is raised when the ball is dead and nothing else is on screen, and it stays until
  // it is tapped (or a key is pressed). `state.banners` records what this match has already shown; a match in progress when this
@@ -795,6 +795,24 @@
   }
   ctx.restore();
  }
+ let saluteSide=null;
+ // R44: a batter who reaches a milestone raises his bat, and the picture goes to him: a close shot from in front of
+ // him on the off side, with room beneath his feet for the banner. Not with motion reduced, when he does not salute.
+ function saluteShot(frame,res,seconds){
+  if(reducedMotion||simulating||!res||currentFilm()||!resultPhase()||!resultRevealed())return null;
+  const e=Cricket.Presentation.celebration(res,state.celebrationAge);if(!e?.value||e.kind==='team')return null;
+  const hand=Hand.sign(state.pending||guideBall()),runners=frame?.runners||[],running=runners.length&&res.play?.running?.legs.length&&seconds>=res.play.running.legs[0].start,
+   striker=running?runners.find(r=>r.runner===0):null,at=striker?{x:striker.x,z:striker.z}:{x:-.47*hand,z:0};
+  const points=[{...at,h:-1.05},{...at,h:2.65},{x:at.x+hand*.8,z:at.z,h:1},{x:at.x-hand*.45,z:at.z,h:1}],view=side=>cameraForSubjects(points,{...at,h:.8},side,.14,5.2);
+  // The side is chosen once for each salute: the first from which nobody stands between the camera and the batter.
+  if(saluteSide?.ball!==state.pending||saluteSide.start!==e.start){
+   const others=[...(frame?.fielders||[]),{x:0,z:21.8},...runners.filter(r=>r!==striker),...(running?[]:[{x:-runSide()*1.6,z:18.4}])];if(!others.some(f=>f.id==='bowler'))others.push(bowlerFigure());
+   const clear=side=>{const c=view(side),dx=at.x-c.x,dz=at.z-c.z,far=Math.hypot(dx,dz);return others.every(f=>{const depth=((f.x-c.x)*dx+(f.z-c.z)*dz)/far,off=Math.abs((f.x-c.x)*dz-(f.z-c.z)*dx)/far;return depth<.3||depth>far-.5||off>(depth<far*.85?.5*depth+.4:.6);});};
+   const sides=[{x:hand*.86,z:.5},{x:hand*.86,z:-.5},{x:hand,z:0},{x:hand*.5,z:.86},{x:hand*.5,z:-.86}];
+   saluteSide={ball:state.pending,start:e.start,side:sides.find(clear)||sides[0]};
+  }
+  return{points,target:view(saluteSide.side)};
+ }
  function sceneCamera(replay,play,time,frame){
   const film=currentFilm();
   if(film)return trackedCamera('film'+film.segment,filmCamera(film),[]);
@@ -802,6 +820,7 @@
    const tracking=followSubjects(play,time,frame);
    if(tracking)return trackedCamera(tracking.mode,tracking.target,tracking.points);
   }
+  const shot=saluteShot(frame,lastResult(),time);if(shot)return trackedCamera('salute',shot.target,shot.points);
   // With motion reduced the move to the field view is a cut, so the cut waits until the stroke has been seen.
   const active=!!replay&&playback()<replayEnd(),shown=(state.resultAge||0)-(state.ballBridge?.startAt||0)*1000,following=active&&cameraLifts(play)&&(!reducedMotion||shown>=STROKE_HOLD),
    hand=following?(state.pending?.battingHand||'right'):Hand.of(state.match.batters[state.match.striker]),role=bowling()?'bowl':'bat',side=role==='bowl'?bowlingCamera().x:'',end=activeEnd(),key=(following?'field':role)+':'+hand+':'+side+':'+end+':'+viewSetting+':'+fieldSize.w+':'+fieldSize.h;
@@ -943,7 +962,7 @@
  const headProfile=[[-.113,.027,.040,.032],[-.081,.064,.074,.016],[-.034,.084,.092,.005],[.012,.091,.100,0],[.067,.087,.095,-.003],[.115,.044,.064,-.006]];
  const shoulderProfile=[[-.043,.208,.122],[-.009,.220,.110],[.030,.160,.088],[.061,.069,.060,.009]];
  function figureWidth(id){const word=String(id||'');let n=0;for(let i=0;i<word.length;i++)n=(n*31+word.charCodeAt(i))>>>0;return .95+(n%12)/100;}
- function drawBatter(rootX,rootZ,{aim,ball,t=-1,age=null,avoid=0,salute=0,visualBall=null,ballTime=0,miss=null,footLead=0}={}){
+ function drawBatter(rootX,rootZ,{aim,ball,t=-1,age=null,avoid=0,salute=0,tall=false,visualBall=null,ballTime=0,miss=null,footLead=0}={}){
   const R=Cricket.BatterRig,{v,add,sub,mul,dot,cross,length,unit,mix}=R,
    // R43: before the first ball of an innings there is no delivery to read a version from. In a match he waits as the next ball will draw him.
    rig=career()&&ball&&!Number.isFinite(ball.duration)?Cricket.R43.scoringVersion:ball?.scoringVersion||8;
@@ -951,7 +970,7 @@
   if(age===null&&t<0&&!aim&&!avoid&&!salute&&!reducedMotion&&ball?.scoringVersion>=40){const lift=state.phase==='flight'?R.smooth((state.elapsed+320)/320):0,tap=Math.max(0,Math.sin(visualClock/1000*Math.PI*1.3))**3;age=lerp(-900+72*tap,Math.min(-240,-(ball.duration||500)),lift);}
   const contact=ball&&Number.isFinite(ball.duration)&&state.motionVersion>=29&&!avoid&&!salute&&(!resultPhase()||lastResult()?.contact)?BallView.contactTarget(ball,state.shot,state.elapsed):null;
   let pose=R.pose({hand:ball?.battingHand||'right',angle:aim?.angle||0,mode:aim?.mode||'defend',archetype:ball?.archetype||activeType().id,height:ball?.contactH||.32,line:contact?.x??(Number.isFinite(ball?.duration)?Delivery.at(ball,1).x:.05),contactZ:contact?.z??null,contactHeight:contact?.h??null,lengthName:ball?.lengthName||'full',duration:ball?.duration||1500,ballT:t,age,aiming:!!aim,avoid,scoringVersion:rig,effort:aim?.effort??(gesture&&!bowling()?Gesture.effort(gesture):.75),miss:age===null||salute?null:miss,footLead:age===null||salute?0:footLead});
-  if(salute)pose=R.salute(pose,salute,ball?.battingHand,rig>=43);
+  if(salute)pose=R.salute(pose,salute,ball?.battingHand,rig>=43&&(tall?'tall':true));
   const identity=Players.batter(state.match,(resultPhase()?lastResult()?.batter:undefined)??state.match.striker)?.id,shape=figureWidth(identity),kit=teamKit(state.match.side),shirt=kit.shirt,trousers=kit.trousers,skin=Cricket.Appearance.skin(identity),padColour='#f0efdf',side=pose.side,front=pose.front;
   if(Renderer?.active){Renderer.batter(rootX,rootZ,pose,{shirt,trousers,skin,hand:Hand.sign(ball)},visualBall,ballTime);return;}
   const scale=project(rootX,rootZ).unit,{faces,screen,face,stripe,tube,ellipsoid,box,shadow,paint,contour}=makeMesh(rootX,rootZ,scale>55?2:scale>25?1:0),up=v(0,1,0);
@@ -1101,6 +1120,14 @@
  // The ground a batter covers in one run: from a bat's length inside one crease to 0.6 m short of the other.
  const RUN_LENGTH=Rules.crease[1]-Rules.crease[0]-.35;
  const fielderSprites=new Map();
+ // R44: the wicketkeeper goes down as the bowler runs in, comes up with the ball once it has pitched, and gives with
+ // his hands when he takes it. `alert` is how far he is in his set posture and not standing easy: with the field as
+ // the bowler runs in, all of it while the ball is live, and easing off once the ball is dead. `taken` is the time
+ // since the ball reached his gloves.
+ function keeperFigure(f,frame,seconds,ready,flight,t,ball){
+  const smooth=Cricket.BatterRig.smooth,released=flight&&state.elapsed>0,from=ball?Math.min(ball.fullToss?.55:ball.bounceT,.7):.7,rise=released?smooth((t-from)/(1-from)):0,e=frame.event;
+  return{...f,keeping:44,ready:ready*(1-rise),alert:reducedMotion?0:flight?(released?1:ready):resultPhase()?1-smooth((state.betweenAge||0)/700):0,taken:e&&e.id==='keeper'&&['take','catch'].includes(e.type)?seconds-e.time:undefined};
+ }
  function drawFielder(f,time,visualBall=null){
   const centre=project(f.x,f.z),scale=centre.unit;if(centre.depth<.6||centre.x< -100||centre.x>fieldSize.w+100||centre.y< -120||centre.y>fieldSize.h+120)return;
   const stable=!cameraTween?.tracking&&!ceremony&&!visualBall&&!f.moving&&!f.bowling&&!f.signal&&!f.ceremony&&!f.hands&&!(f.gait>0)&&(!cameraTween||Object.keys(camera).every(k=>Math.abs(camera[k]-cameraTween.to[k])<.00001)),identity=f.playerId||fielderIdentity(f),sideIndex=f.teamSide??(f.batting?state.match.side:1-state.match.side),kit=teamKit(sideIndex),key=stable?JSON.stringify([camera,fieldSize,renderScale(),app.wallet.kit,identity,kit,f]):null,cached=key&&fielderSprites.get(f.id),sprite=cached?.key===key?cached:null;
@@ -1111,7 +1138,8 @@
   if(sprite){ctx.drawImage(sprite.canvas,sprite.x,sprite.y,sprite.w,sprite.h);return;}
   for(let i=0;i<2;i++){
    const hip=pose.hips[i],knee=pose.knees[i],ankle=pose.ankles[i];tube(hip,knee,.092,.067,trousers);ellipsoid(knee,.066,.067,.062,trousers);const calf=mix(knee,ankle,.39);tube(knee,calf,.064,.073,trousers);tube(calf,ankle,.073,.044,trousers);ellipsoid(add(ankle,add(mul(front,.055),v(0,-.025,0))),.052,.039,.125,'#e7e9df',side,front);stripe(add(ankle,mul(side,-.04)),add(ankle,mul(side,.04)),'#acb9b4',.008);
-   if(f.batting){const top=add(mix(knee,ankle,.12),mul(front,.04)),bottom=add(mix(knee,ankle,.87),mul(front,.04));tube(top,bottom,.08,.065,'#e9eddf');for(const sign of [-1,0,1])stripe(add(top,add(mul(side,sign*.023),mul(front,.06))),add(bottom,add(mul(side,sign*.023),mul(front,.06))),'#c0ccbd',.004);}
+   // R44: the wicketkeeper wears pads too.
+   if(f.batting||f.id==='keeper'){const top=add(mix(knee,ankle,.12),mul(front,.04)),bottom=add(mix(knee,ankle,.87),mul(front,.04));tube(top,bottom,.08,.065,'#e9eddf');for(const sign of [-1,0,1])stripe(add(top,add(mul(side,sign*.023),mul(front,.06))),add(bottom,add(mul(side,sign*.023),mul(front,.06))),'#c0ccbd',.004);}
   }
   ellipsoid(add(pose.pelvis,v(0,.025,0)),.175,.11,.12,trousers,side,front);
   const waist=add(pose.pelvis,v(0,.04,0)),chest=add(pose.shoulders,v(0,-.035,0)),middle=mix(waist,chest,.54),rings=[{c:waist,w:.168*shape,d:.12},{c:middle,w:.159*shape,d:.126},{c:chest,w:.208*shape,d:.122}],count=detail?12:8,point=(r,j)=>add(r.c,add(mul(side,Math.cos(j*Math.PI*2/count)*r.w),mul(front,Math.sin(j*Math.PI*2/count)*r.d)));
@@ -1166,13 +1194,13 @@
   const run=flight&&state.elapsed<0?clamp((state.elapsed+850)/850,0,1):flight?clamp(state.elapsed/600,0,1):.35;
   // R40: the field comes down as the bowler runs in and stays down until the ball is played.
   const ready=flight&&!state.fieldBrief&&!reducedMotion?Cricket.BatterRig.smooth((state.elapsed+720)/520):0;
-  const actors=frame.fielders.map(f=>({depth:project(f.x,f.z).depth,draw:()=>drawFielder(ready&&f.id!=='keeper'&&f.id!=='bowler'&&!f.umpire&&!f.moving?{...f,ready}:f,seconds,nearFielder===f.id?visualBall:null)}));
+  const actors=frame.fielders.map(f=>({depth:project(f.x,f.z).depth,draw:()=>drawFielder(f.id==='keeper'?keeperFigure(f,frame,seconds,ready,flight,t,ball):ready&&f.id!=='bowler'&&!f.umpire&&!f.moving?{...f,ready}:f,seconds,nearFielder===f.id?visualBall:null)}));
   const runners=frame.runners||[],runningNow=runners.length&&res.play.running.legs.length&&seconds>=res.play.running.legs[0].start;
   const nonStrikerX=-runSide()*1.6;if(!runningNow)actors.push({depth:project(nonStrikerX,18.4).depth,draw:()=>player(nonStrikerX,18.4,{bat:true})});else{
    // R41: a batter's stride is tied to the ground he has covered, so he cannot run on the spot. Once the ball is dead his
    // place is held, and he pulls up over the next half second where he used to go on running, as he did through a review.
    const dead=seconds-(res.decisionTime??Infinity),stride=r=>({...r,travel:(r.completed+r.progress)*RUN_LENGTH,gait:r.moving?1-Cricket.BatterRig.smooth(dead/.5):0});
-   for(const runner of runners)actors.push({depth:project(runner.x,runner.z).depth,draw:()=>salute&&runner.runner===0?drawBatter(runner.x,runner.z,{ball,t:-1,age:1500,salute}):drawFielder(stride(runner),seconds)});
+   for(const runner of runners)actors.push({depth:project(runner.x,runner.z).depth,draw:()=>salute&&runner.runner===0?drawBatter(runner.x,runner.z,{ball,t:-1,age:1500,salute,tall:true}):drawFielder(stride(runner),seconds)});
   }
   for(const [end,z]of Rules.wickets.entries())actors.push({depth:project(0,z).depth,draw:()=>wickets(z,isResult&&(res?.dismissalKind==='runOut'||film?.segments[film.segment].kind==='crease'?seconds>=res.play.throw.breakTime&&res.play.throw.end===end:end===0&&(res?.title==='Bowled'&&seconds>=res.play.event.time||res?.stumpsHitTime!==undefined&&seconds>=res.stumpsHitTime)))});
   const umpire={id:'umpire',x:0,z:21.8,umpire:true,signal:!film&&isResult&&seconds>=(res?.decisionTime??Infinity)-.35&&['lbw','runOut'].includes(res?.dismissalKind)?'out':!reducedMotion&&['four','six'].includes(celebration?.kind)?celebration.kind:null,signalAge:(celebration?.time||0)/1000,signalBlend:celebration?.alpha||0};actors.push({depth:project(umpire.x,umpire.z).depth,draw:()=>drawFielder(umpire,seconds)});
